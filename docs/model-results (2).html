@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Model Results | Lahore Air Quality Prediction System</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: { extend: {
+    colors: {
+      primary: "#570013", "primary-container": "#800020", "on-primary": "#ffffff",
+      secondary: "#755b00", "secondary-container": "#fed255",
+      surface: "#fff8f7", "surface-low": "#fff0f0", "surface-container": "#ffe9e9",
+      "tertiary-fixed": "#ece2cb", "on-surface": "#3d0411", "on-surface-variant": "#584141",
+      outline: "#e0bfbf"
+    },
+    fontFamily: { serif: ["Playfair Display", "serif"], sans: ["Inter", "sans-serif"] }
+  }}
+};
+</script>
+</head>
+<body class="bg-surface font-sans text-on-surface">
+
+<header class="sticky top-0 z-50 bg-primary-container shadow">
+  <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+    <a href="index.html" class="font-serif text-lg text-on-primary">Lahore Air Quality Prediction System</a>
+    <nav class="hidden md:flex gap-6 text-sm text-on-primary">
+      <a href="index.html" class="hover:text-secondary-container">Home</a>
+      <a href="data.html" class="hover:text-secondary-container">Data</a>
+      <a href="analysis.html" class="hover:text-secondary-container">Analysis</a>
+      <a href="model-results.html" class="text-secondary-container border-b-2 border-secondary-container pb-1">Model Results</a>
+      <a href="about.html" class="hover:text-secondary-container">About</a><a href="predict.html" class="hover:text-secondary-container">Predict</a><a href="history.html" class="hover:text-secondary-container">History</a>
+    </nav>
+  </div>
+</header>
+
+<main class="max-w-6xl mx-auto px-6 py-12 space-y-14">
+  <section>
+    <p class="text-xs uppercase tracking-widest text-secondary">04 / Model Results</p>
+    <h1 class="font-serif text-4xl text-primary-container mt-2">How well do the models predict?</h1>
+    <p class="text-on-surface-variant mt-3">Two baselines, a majority-class baseline, and three permitted models were compared on two test periods: a summer test (last 146 days of the dataset) and a winter test (120 days, November 2025 to February 2026, when smog peaks). For PM2.5, the models are Linear Regression, Random Forest and KNN. For the AQI category, they are Logistic Regression, Decision Tree and KNN. Linear Regression (PM2.5) and Decision Tree (category) are the models used in the daily forecast.</p>
+  </section>
+
+  <section class="space-y-5">
+    <h2 class="font-serif text-2xl text-primary-container">Regression: next-day PM2.5</h2>
+    <div class="grid md:grid-cols-2 gap-8">
+      <div>
+        <h3 class="font-semibold mb-3">Summer test (146 days)</h3>
+        <table class="w-full text-sm"><thead><tr><th class="text-left py-2">Model</th><th class="text-left py-2">RMSE</th><th class="text-left py-2">MAE</th><th class="text-left py-2">R²</th></tr></thead><tbody><tr class="border-t"><td class="py-2">Baseline (today = tomorrow)</td><td class="py-2">17.40</td><td class="py-2">12.82</td><td class="py-2">0.122</td></tr><tr class="border-t"><td class="py-2">Linear Regression</td><td class="py-2">15.42</td><td class="py-2">11.83</td><td class="py-2">0.310</td></tr><tr class="border-t"><td class="py-2">Random Forest</td><td class="py-2">15.53</td><td class="py-2">11.69</td><td class="py-2">0.300</td></tr><tr class="border-t"><td class="py-2">KNN (k = 15)</td><td class="py-2">17.87</td><td class="py-2">13.59</td><td class="py-2">0.073</td></tr></tbody></table>
+      </div>
+      <div>
+        <h3 class="font-semibold mb-3">Winter test (120 days)</h3>
+        <table class="w-full text-sm"><thead><tr><th class="text-left py-2">Model</th><th class="text-left py-2">RMSE</th><th class="text-left py-2">MAE</th><th class="text-left py-2">R²</th></tr></thead><tbody><tr class="border-t"><td class="py-2">Baseline (today = tomorrow)</td><td class="py-2">26.53</td><td class="py-2">20.70</td><td class="py-2">0.686</td></tr><tr class="border-t"><td class="py-2">Linear Regression</td><td class="py-2">25.20</td><td class="py-2">19.93</td><td class="py-2">0.717</td></tr><tr class="border-t"><td class="py-2">KNN (k = 15)</td><td class="py-2">30.90</td><td class="py-2">23.68</td><td class="py-2">0.574</td></tr></tbody></table>
+        <p class="text-on-surface-variant mt-3">In winter the baseline is already strong, so the regression model improves only slightly. Winter forecasting is the harder problem. Random Forest was not run on the winter test.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="space-y-5">
+    <h2 class="font-serif text-2xl text-primary-container">Classification: next-day AQI category</h2>
+    <div class="grid md:grid-cols-2 gap-8">
+      <div>
+        <h3 class="font-semibold mb-3">Summer test (146 days)</h3>
+        <table class="w-full text-sm"><thead><tr><th class="text-left py-2">Model</th><th class="text-left py-2">Accuracy</th><th class="text-left py-2">Macro F1</th></tr></thead><tbody><tr class="border-t"><td class="py-2">Majority-class baseline</td><td class="py-2">0.952</td><td class="py-2">0.488</td></tr><tr class="border-t"><td class="py-2">Same category as today (baseline)</td><td class="py-2">0.959</td><td class="py-2">0.775</td></tr><tr class="border-t"><td class="py-2">Logistic Regression</td><td class="py-2">0.856</td><td class="py-2">0.598</td></tr><tr class="border-t"><td class="py-2">Decision Tree (final model)</td><td class="py-2">0.884</td><td class="py-2">0.599</td></tr><tr class="border-t"><td class="py-2">KNN (k = 15)</td><td class="py-2">0.938</td><td class="py-2">0.575</td></tr></tbody></table>
+        <p class="text-on-surface-variant mt-3">Accuracy is high for the baselines because one class dominates the summer test period, so macro F1 is the more useful measure. The "same category as today" baseline is the strongest model on this test.</p>
+      </div>
+      <div>
+        <h3 class="font-semibold mb-3">Winter test (120 days)</h3>
+        <table class="w-full text-sm"><thead><tr><th class="text-left py-2">Model</th><th class="text-left py-2">Accuracy</th><th class="text-left py-2">Macro F1</th><th class="text-left py-2">Unhealthy F1</th><th class="text-left py-2">Hazardous F1</th></tr></thead><tbody><tr class="border-t"><td class="py-2">Majority-class baseline</td><td class="py-2">0.767</td><td class="py-2">0.289</td><td class="py-2">0.868</td><td class="py-2">0.000</td></tr><tr class="border-t"><td class="py-2">Same category as today (baseline)</td><td class="py-2">0.850</td><td class="py-2">0.544</td><td class="py-2">0.902</td><td class="py-2">0.731</td></tr><tr class="border-t"><td class="py-2">Logistic Regression</td><td class="py-2">0.683</td><td class="py-2">0.543</td><td class="py-2">0.750</td><td class="py-2">0.593</td></tr><tr class="border-t"><td class="py-2">Decision Tree (final model)</td><td class="py-2">0.833</td><td class="py-2">0.551</td><td class="py-2">0.885</td><td class="py-2">0.767</td></tr><tr class="border-t"><td class="py-2">KNN (k = 15)</td><td class="py-2">0.858</td><td class="py-2">0.516</td><td class="py-2">0.914</td><td class="py-2">0.634</td></tr></tbody></table>
+        <p class="text-on-surface-variant mt-3">The Decision Tree finds 84% of Unhealthy days and 88% of Hazardous days. The "same category as today" baseline has slightly higher accuracy (0.850 vs 0.833) and finds 73% of Hazardous days. The trade-off: the Decision Tree misses fewer dangerous days, which matters more for a health alert than a small gain in accuracy.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="space-y-5">
+    <h2 class="font-serif text-2xl text-primary-container">Confusion matrices (summer test)</h2>
+    <div class="grid md:grid-cols-2 gap-6">
+      <figure class="bg-surface-low rounded-xl p-4 shadow-sm">
+        <img src="figures/05_cm_logistic_regression.png" alt="Confusion matrix, Logistic Regression" class="w-full rounded-lg"/>
+        <figcaption class="text-sm text-on-surface-variant mt-2">Logistic Regression</figcaption>
+      </figure>
+      <figure class="bg-surface-low rounded-xl p-4 shadow-sm">
+        <img src="figures/05_cm_decision_tree.png" alt="Confusion matrix, Decision Tree" class="w-full rounded-lg"/>
+        <figcaption class="text-sm text-on-surface-variant mt-2">Decision Tree</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="space-y-5">
+    <h2 class="font-serif text-2xl text-primary-container">Precision and recall (summer test, macro average)</h2>
+    <table class="w-full text-sm"><thead><tr><th class="text-left py-2">Model</th><th class="text-left py-2">Accuracy</th><th class="text-left py-2">Macro Precision</th><th class="text-left py-2">Macro Recall</th><th class="text-left py-2">Macro F1</th></tr></thead><tbody><tr class="border-t"><td class="py-2">Majority-class baseline</td><td class="py-2">0.952</td><td class="py-2">0.476</td><td class="py-2">0.500</td><td class="py-2">0.488</td></tr><tr class="border-t"><td class="py-2">Same category as today (baseline)</td><td class="py-2">0.959</td><td class="py-2">0.774</td><td class="py-2">0.774</td><td class="py-2">0.775</td></tr><tr class="border-t"><td class="py-2">Logistic Regression</td><td class="py-2">0.856</td><td class="py-2">0.579</td><td class="py-2">0.721</td><td class="py-2">0.598</td></tr><tr class="border-t"><td class="py-2">Decision Tree</td><td class="py-2">0.884</td><td class="py-2">0.579</td><td class="py-2">0.668</td><td class="py-2">0.599</td></tr><tr class="border-t"><td class="py-2">KNN (k = 15)</td><td class="py-2">0.938</td><td class="py-2">0.604</td><td class="py-2">0.560</td><td class="py-2">0.575</td></tr></tbody></table>
+    <p class="text-on-surface-variant mt-3">Macro values average the classes equally, using the two classes that appear in the summer test (Moderate and Unhealthy). Logistic Regression has the highest recall, so it finds more days of each class. Decision Tree has slightly higher accuracy than Logistic Regression.</p>
+  </section>
+
+  <section class="space-y-5">
+    <h2 class="font-serif text-2xl text-primary-container">Precision and recall per class (winter test)</h2>
+    <table class="w-full text-sm"><thead><tr><th class="text-left py-2">Class (true days)</th><th class="text-left py-2">LR Precision</th><th class="text-left py-2">LR Recall</th><th class="text-left py-2">DT Precision</th><th class="text-left py-2">DT Recall</th></tr></thead><tbody><tr class="border-t"><td class="py-2">Moderate (2)</td><td class="py-2">0.20</td><td class="py-2">0.50</td><td class="py-2">0.00</td><td class="py-2">0.00</td></tr><tr class="border-t"><td class="py-2">Unhealthy (92)</td><td class="py-2">0.95</td><td class="py-2">0.62</td><td class="py-2">0.94</td><td class="py-2">0.84</td></tr><tr class="border-t"><td class="py-2">Hazardous (26)</td><td class="py-2">0.44</td><td class="py-2">0.92</td><td class="py-2">0.68</td><td class="py-2">0.88</td></tr></tbody></table>
+    <p class="text-on-surface-variant mt-3">Good has no days in the winter test, so it is not shown. Precision tells how often a predicted class was correct. Recall tells how many real days of that class were found. Decision Tree finds more Unhealthy and Hazardous days, while Logistic Regression flags more Hazardous days but with more false alarms.</p>
+  </section>
+
+  <section class="bg-surface-low rounded-xl p-6 shadow-sm">
+    <h2 class="font-serif text-xl text-primary-container">Limitations</h2>
+    <ul class="list-disc pl-6 mt-3 space-y-2 text-on-surface-variant text-sm">
+      <li>Air quality values come from the Copernicus CAMS model, not from physical ground monitors.</li>
+      <li>The models use only weather and past pollution values. Traffic and industrial data are not included.</li>
+      <li>Winter results come from a single winter season, so they are preliminary.</li>
+      <li>The Good class has no days in the dataset, so no model can predict it.</li>
+      <li>Only wind speed is available and used. Wind direction is not part of the data.</li>
+      <li>The AQI category is based on simplified daily PM2.5 bands. It is not the full official AQI index, which also combines other pollutants.</li>
+      <li>The Moderate class has only 2 days in the winter test, so its performance cannot be reliably assessed.</li>
+      <li>The "same category as today" baseline is strong. Any model must be compared against it, and in these tests the Decision Tree does not beat it on accuracy.</li>
+      <li>The models are retrained each day on the full history, so the results can change as more data arrive.</li>
+    </ul>
+  </section>
+
+  <section class="space-y-6">
+    <div>
+      <h2 class="font-serif text-2xl text-primary-container">Power BI dashboard</h2>
+      <p class="text-on-surface-variant mt-2 max-w-3xl">The same results were also built as an interactive dashboard in Power BI Desktop. The screenshots below show the daily PM2.5 trend, the monthly average, the overall average and the model metrics for the summer and winter tests.</p>
+    </div>
+    <div class="grid md:grid-cols-2 gap-6">
+      <figure class="bg-white rounded-xl p-4 shadow-sm">
+        <img src="assets/powerbi/line_chart.png" alt="Power BI line chart of daily PM2.5 in Lahore" class="w-full rounded-lg">
+        <figcaption class="text-sm text-on-surface-variant mt-3">Daily PM2.5 in Lahore (Power BI line chart).</figcaption>
+      </figure>
+      <figure class="bg-white rounded-xl p-4 shadow-sm">
+        <img src="assets/powerbi/monthly_chart.png" alt="Power BI column chart of average PM2.5 by month" class="w-full rounded-lg">
+        <figcaption class="text-sm text-on-surface-variant mt-3">Average PM2.5 by month (1 = January, 12 = December).</figcaption>
+      </figure>
+      <figure class="bg-white rounded-xl p-4 shadow-sm">
+        <img src="assets/powerbi/card_average.png" alt="Power BI card showing overall average PM2.5 of 71.91" class="w-full rounded-lg">
+        <figcaption class="text-sm text-on-surface-variant mt-3">Overall average PM2.5 (71.91 µg/m³).</figcaption>
+      </figure>
+      <figure class="bg-white rounded-xl p-4 shadow-sm">
+        <img src="assets/powerbi/model_table.png" alt="Power BI table of model results for summer and winter" class="w-full rounded-lg">
+        <figcaption class="text-sm text-on-surface-variant mt-3">Model results table for the summer and winter tests, part 1.</figcaption>
+      </figure>
+      <figure class="bg-white rounded-xl p-4 shadow-sm">
+        <img src="assets/powerbi/model_table_2.png" alt="Power BI table of model results, continued" class="w-full rounded-lg">
+        <figcaption class="text-sm text-on-surface-variant mt-3">Model results table, part 2 (precision, MAE, macro F1 and accuracy).</figcaption>
+      </figure>
+    </div>
+  </section>
+</main>
+
+<footer class="bg-surface-low border-t border-secondary/30 py-6 text-center text-sm text-on-surface-variant">
+  Air University, Aerospace and Aviation Campus, Kamra | BSCS-VII | Data Science Semester Project
+</footer>
+
+</body>
+</html>
