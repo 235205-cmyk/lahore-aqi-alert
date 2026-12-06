@@ -120,24 +120,24 @@ tailwind.config = {
       <h2 class="font-serif text-2xl text-primary-container">Power BI dashboard</h2>
       <p class="text-on-surface-variant mt-2 max-w-3xl">The same results were also built as an interactive dashboard in Power BI Desktop. The screenshots below show the daily PM2.5 trend, the monthly average, the overall average and the model metrics for the summer and winter tests.</p>
     </div>
-    <div class="grid md:grid-cols-2 gap-6">
+    <div class="grid md:grid-cols-2 gap-6 items-start">
       <figure class="bg-white rounded-xl p-4 shadow-sm">
-        <img src="assets/powerbi/line_chart.png" alt="Power BI line chart of daily PM2.5 in Lahore" class="w-full rounded-lg">
+        <img src="assets/powerbi/line_chart.png" alt="Power BI line chart of daily PM2.5 in Lahore" class="w-full h-72 object-contain rounded-lg">
         <figcaption class="text-sm text-on-surface-variant mt-3">Daily PM2.5 in Lahore (Power BI line chart).</figcaption>
       </figure>
       <figure class="bg-white rounded-xl p-4 shadow-sm">
-        <img src="assets/powerbi/monthly_chart.png" alt="Power BI column chart of average PM2.5 by month" class="w-full rounded-lg">
+        <img src="assets/powerbi/monthly_chart.png" alt="Power BI column chart of average PM2.5 by month" class="w-full h-72 object-contain rounded-lg">
         <figcaption class="text-sm text-on-surface-variant mt-3">Average PM2.5 by month (1 = January, 12 = December).</figcaption>
       </figure>
-      <figure class="bg-white rounded-xl p-4 shadow-sm">
-        <img src="assets/powerbi/card_average.png" alt="Power BI card showing overall average PM2.5 of 71.91" class="w-full rounded-lg">
-        <figcaption class="text-sm text-on-surface-variant mt-3">Overall average PM2.5 (71.91 µg/m³).</figcaption>
+      <figure class="bg-white rounded-xl p-4 shadow-sm md:col-span-2">
+        <img src="assets/powerbi/card_average.png" alt="Power BI card showing overall average PM2.5 of 71.91" class="w-full max-w-md mx-auto h-40 object-contain rounded-lg">
+        <figcaption class="text-sm text-on-surface-variant mt-3 text-center">Overall average PM2.5 (71.91 µg/m³).</figcaption>
       </figure>
-      <figure class="bg-white rounded-xl p-4 shadow-sm">
+      <figure class="bg-white rounded-xl p-4 shadow-sm md:col-span-2">
         <img src="assets/powerbi/model_table.png" alt="Power BI table of model results for summer and winter" class="w-full rounded-lg">
         <figcaption class="text-sm text-on-surface-variant mt-3">Model results table for the summer and winter tests, part 1.</figcaption>
       </figure>
-      <figure class="bg-white rounded-xl p-4 shadow-sm">
+      <figure class="bg-white rounded-xl p-4 shadow-sm md:col-span-2">
         <img src="assets/powerbi/model_table_2.png" alt="Power BI table of model results, continued" class="w-full rounded-lg">
         <figcaption class="text-sm text-on-surface-variant mt-3">Model results table, part 2 (precision, MAE, macro F1 and accuracy).</figcaption>
       </figure>
