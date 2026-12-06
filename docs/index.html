@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><title>Lahore Air Quality Prediction System</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Playfair+Display:wght@600;700&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Playfair+Display:wght@100..900&display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"tertiary-fixed":"#ece2cb","secondary-container":"#fed255","surface-container-highest":"#ffdadc","on-primary":"#ffffff","inverse-on-surface":"#ffeced","outline":"#8c7071","primary-fixed":"#ffdada","surface-tint":"#af2b3e","on-primary-fixed-variant":"#8e0f28","on-tertiary-container":"#b0a893","surface-container-high":"#ffe1e3","on-secondary-fixed-variant":"#584400","on-secondary-fixed":"#241a00","on-surface-variant":"#584141","surface-container-low":"#fff0f0","primary":"#570013","primary-fixed-dim":"#ffb3b5","on-primary-fixed":"#40000b","secondary":"#755b00","outline-variant":"#e0bfbf","error":"#ba1a1a","on-tertiary":"#ffffff","on-secondary-container":"#735a00","on-background":"#3d0411","on-secondary":"#ffffff","inverse-primary":"#ffb3b5","secondary-fixed":"#ffe08e","on-surface":"#3d0411","background":"#fff8f7","on-error":"#ffffff","tertiary-container":"#423d2d","tertiary-fixed-dim":"#cfc6b0","on-tertiary-fixed":"#201b0d","error-container":"#ffdad6","on-tertiary-fixed-variant":"#4c4636","secondary-fixed-dim":"#ecc246","surface-container":"#ffe9e9","on-error-container":"#93000a","surface-variant":"#ffdadc","surface-container-lowest":"#ffffff","tertiary":"#2c2718","on-primary-container":"#ff828a","inverse-surface":"#591a25","primary-container":"#800020","surface-dim":"#ffced1","surface":"#fff8f7","surface-bright":"#fff8f7"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"gutter":"1.5rem","space-xs":"0.25rem","space-md":"1rem","space-xl":"2.5rem","space-lg":"1.5rem","margin":"2rem","space-sm":"0.5rem"},"fontFamily":{"label-lg":["Inter"],"title-md":["Inter"],"title-lg":["Inter"],"label-sm":["Inter"],"display-lg":["Playfair Display"],"display-lg-mobile":["Playfair Display"],"headline-lg":["Playfair Display"],"headline-md":["Playfair Display"],"body-md":["Inter"],"headline-sm":["Playfair Display"],"body-lg":["Inter"],"body-sm":["Inter"],"headline-lg-mobile":["Playfair Display"]},"fontSize":{"label-lg":["14px",{"lineHeight":"20px","letterSpacing":"0.02em","fontWeight":"600"}],"title-md":["16px",{"lineHeight":"24px","fontWeight":"600"}],"title-lg":["20px",{"lineHeight":"28px","fontWeight":"600"}],"label-sm":["12px",{"lineHeight":"16px","letterSpacing":"0.04em","fontWeight":"600"}],"display-lg":["48px",{"lineHeight":"56px","letterSpacing":"-0.02em","fontWeight":"700"}],"display-lg-mobile":["32px",{"lineHeight":"40px","letterSpacing":"-0.01em","fontWeight":"700"}],"headline-lg":["36px",{"lineHeight":"44px","letterSpacing":"-0.01em","fontWeight":"600"}],"headline-md":["28px",{"lineHeight":"36px","fontWeight":"600"}],"body-md":["16px",{"lineHeight":"26px","fontWeight":"400"}],"headline-sm":["22px",{"lineHeight":"30px","fontWeight":"600"}],"body-lg":["18px",{"lineHeight":"28px","fontWeight":"400"}],"body-sm":["14px",{"lineHeight":"22px","fontWeight":"400"}],"headline-lg-mobile":["28px",{"lineHeight":"36px","fontWeight":"600"}]}}}};</script></head><body class="bg-surface font-body-md text-body-md text-on-surface"><header class="fixed top-0 w-full z-50 bg-primary-container shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 max-w-7xl mx-auto px-margin flex items-center justify-between gap-gutter"><a class="font-title-lg text-title-lg text-on-primary tracking-tight whitespace-nowrap" data-path="home" href="index.html"><img src="assets/au-logo.png" alt="Air University logo" class="h-10 w-auto inline-block mr-3 align-middle" style="mix-blend-mode: screen"/>Lahore Air Quality Prediction System</a><div class="flex items-center gap-space-lg"><nav class="hidden md:flex items-center gap-space-lg" data-active-classes="text-secondary-container border-b-2 border-secondary-container pb-1"><a aria-current="page" class="font-label-lg transition-colors text-secondary-container border-b-2 border-secondary-container pb-1" data-path="home" href="index.html">Home</a><a class="font-label-lg text-label-lg text-on-primary hover:text-secondary-container transition-colors" data-path="data" href="data.html">Data</a><a class="font-label-lg text-label-lg text-on-primary hover:text-secondary-container transition-colors" data-path="analysis" href="analysis.html">Analysis</a><a class="font-label-lg text-label-lg text-on-primary hover:text-secondary-container transition-colors" data-path="model-results" href="model-results.html">Model Results</a><a class="font-label-lg text-label-lg text-on-primary hover:text-secondary-container transition-colors" data-path="about" href="about.html">About</a><a class="font-label-lg text-label-lg text-on-primary hover:text-secondary-container transition-colors" data-path="predict" href="predict.html">Predict</a><a class="font-label-lg text-label-lg text-on-primary hover:text-secondary-container transition-colors" data-path="history" href="history.html">History</a></nav><button aria-label="Open menu" class="md:hidden text-on-primary flex items-center justify-center" type="button"><span class="material-symbols-outlined">menu</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-16 bg-surface min-h-screen"><div class="max-w-7xl mx-auto px-margin py-space-xl"><div class="flex flex-col w-full">
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-center pb-space-xl">
+<div class="lg:col-span-7 flex flex-col gap-space-md">
+<div class="flex items-center gap-space-sm">
+<span class="w-2 h-2 rounded-full bg-primary-container"></span>
+<span class="font-label-sm text-label-sm text-secondary uppercase tracking-widest">Lahore Urban Airshed • 24-Hour Predictive Index</span>
+</div>
+<h1 class="font-display-lg text-display-lg text-primary-container">Lahore Air Quality Prediction System</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl">Know tomorrow's air before you step out. Scientific PM2.5 forecasting powered by meteorological and historical airshed telemetry.</p>
+<div class="flex flex-wrap items-center gap-space-md pt-space-sm">
+<a class="inline-flex items-center gap-space-sm bg-primary-container text-on-primary font-label-lg text-label-lg px-space-lg py-space-sm rounded-lg shadow-sm hover:bg-primary transition-colors" data-path="analysis" href="analysis.html">
+<span>View Forecast Analysis</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</a>
+<a class="inline-flex items-center gap-space-sm bg-surface-container-lowest text-primary-container font-label-lg text-label-lg px-space-lg py-space-sm rounded-lg shadow-sm hover:bg-surface-container-low transition-colors" data-path="data" href="data.html">
+<span class="material-symbols-outlined text-[18px]">database</span>
+<span>Explore Dataset</span>
+</a>
+</div>
+</div>
+<div class="lg:col-span-5 relative">
+<div class="relative rounded-xl overflow-hidden shadow-md h-72 lg:h-80 w-full">
+<img class="w-full h-full object-cover" data-alt="Atmospheric wide-angle view of Lahore Pakistan skyline at dawn with soft golden morning haze filtering through historic Mughal domes and modern avenues, warm cream and muted maroon editorial color grading, calm scientific documentary photography style" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDG38HM38Cm92qz98pnZTyNXMTpzW70R5PcbgFXKfyE2exo1WQdHRI_tvQ8aKhkNq6R_ZdVPZbMPdh1ZpPqVwVwX0rzNfo9peKJGmmtAihFQjamaRg94oSASkve4eWrl6mNznISKX09P1aaRaRB1FqkLNFEGeOzEg_Nko4r-PgdkMQbXVqRN4UDkN4-1TpJwEfSFPcULoIwT5SXc3ZSmifKqE6EsXvlDrqC9lTfvi1N"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/70 via-transparent to-transparent"></div>
+<div class="absolute bottom-space-md left-space-md right-space-md bg-surface/90 backdrop-blur-md rounded-lg p-space-md shadow-sm flex items-center justify-between gap-space-md">
+<div class="min-w-0">
+<p class="font-label-sm text-label-sm text-secondary uppercase">Monitoring Node</p>
+<p class="font-title-md text-title-md text-on-surface truncate">Lahore Metropolitan Basin</p>
+</div>
+<span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-secondary-container text-on-secondary-fixed font-label-sm text-label-sm shrink-0">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">sensors</span>
+            Latest Run
+          </span>
+</div>
+</div>
+</div>
+</section>
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-stretch pb-space-xl">
+<div class="lg:col-span-7 bg-tertiary-fixed rounded-xl shadow-md overflow-hidden flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1">
+<div class="h-1 w-full bg-secondary-fixed-dim"></div>
+<div class="p-space-lg flex flex-col gap-space-lg flex-1 justify-between">
+<div class="flex flex-wrap items-start justify-between gap-space-md">
+<div>
+<span class="font-label-sm text-label-sm text-on-tertiary-fixed-variant uppercase tracking-wider">24-Hour Forecast</span>
+<h2 class="font-headline-md text-headline-md text-primary-container mt-1">Tomorrow's Air Quality</h2>
+</div>
+<span id="cat-badge" class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-surface-tint text-on-primary font-label-sm text-label-sm uppercase tracking-wider shadow-sm">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">warning</span>
+            <span id="cat-text">LOADING</span>
+          </span>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-lg items-end">
+<div>
+<p class="font-label-sm text-label-sm text-on-tertiary-fixed-variant uppercase">Predicted PM2.5</p>
+<div class="flex items-baseline gap-space-sm mt-1">
+<span id="pm-value" class="font-display-lg text-display-lg text-on-tertiary-fixed">--</span>
+<span class="font-title-md text-title-md text-on-tertiary-fixed-variant">μg/m³</span>
+</div>
+</div>
+<div class="w-full">
+<div class="flex items-center justify-between font-label-sm text-label-sm text-on-tertiary-fixed-variant mb-1">
+<span>Forecast for</span>
+<span id="fc-date">--</span>
+</div>
+<svg class="hidden w-full h-16 text-surface-tint overflow-visible" fill="none" viewbox="0 0 240 64">
+<path d="M0 48 Q 30 44, 60 32 T 120 18 T 180 26 T 240 14" stroke="currentColor" stroke-linecap="round" stroke-width="3"></path>
+<circle cx="120" cy="18" fill="currentColor" r="4"></circle>
+<circle cx="240" cy="14" fill="currentColor" r="4"></circle>
+</svg>
+</div>
+</div>
+<div class="bg-surface/80 rounded-lg p-space-md flex items-start gap-space-sm">
+<span class="material-symbols-outlined text-surface-tint shrink-0 mt-0.5">masks</span>
+<p id="advice" class="font-body-md text-body-md text-on-surface">Loading forecast...</p>
+</div>
+</div>
+</div>
+<div class="lg:col-span-5 bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1">
+<div class="h-1 w-full bg-secondary-container"></div>
+<div class="p-space-lg flex flex-col gap-space-lg flex-1 justify-between">
+<div class="flex flex-wrap items-start justify-between gap-space-md">
+<div>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Model Details</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface mt-1">Forecast Basis</h2>
+</div>
+<span class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-secondary-container text-on-secondary-fixed font-label-sm text-label-sm uppercase tracking-wider">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">air</span>
+            DAILY
+          </span>
+</div>
+<div class="flex items-center justify-between gap-space-md">
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase">Based on Day</p>
+<div class="flex items-baseline gap-space-sm mt-1">
+<span id="based-day" class="font-title-md text-title-md text-on-surface">--</span>
+</div>
+</div>
+<svg class="hidden w-16 h-16 text-secondary shrink-0" viewbox="0 0 64 64">
+<circle cx="32" cy="32" fill="none" r="26" stroke="currentColor" stroke-opacity="0.2" stroke-width="6"></circle>
+<circle cx="32" cy="32" fill="none" r="26" stroke="currentColor" stroke-dasharray="163" stroke-dashoffset="98" stroke-linecap="round" stroke-width="6" transform="rotate(-90 32 32)"></circle>
+</svg>
+</div>
+<div class="bg-surface-container-low rounded-lg p-space-md flex items-start gap-space-sm">
+<span class="material-symbols-outlined text-secondary shrink-0 mt-0.5">info</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Forecast uses PM2.5 and weather data up to this day. Model: Linear Regression (PM2.5) and Decision Tree (category).</p>
+</div>
+</div>
+</div>
+</section>
+<section class="flex flex-col gap-space-lg">
+<div class="flex flex-col sm:flex-row sm:items-end justify-between gap-space-sm">
+<div>
+<span class="font-label-sm text-label-sm text-secondary uppercase tracking-widest">Community Impact</span>
+<h2 class="font-headline-md text-headline-md text-primary-container mt-1">Actionable Guidance for Lahore</h2>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant max-w-md">Tailored daily recommendations helping households, educators, and outdoor professionals plan around air quality shifts.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<div class="bg-tertiary-fixed rounded-xl shadow-sm overflow-hidden flex flex-col transition-transform duration-300 hover:-translate-y-1">
+<div class="h-0.5 w-full bg-secondary-fixed-dim"></div>
+<div class="p-space-lg flex flex-col gap-space-md">
+<div class="w-12 h-12 rounded-lg bg-primary-container/10 text-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-[28px]">family_restroom</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-tertiary-fixed">Families</h3>
+<p class="font-body-md text-body-md text-on-tertiary-fixed-variant">Plan morning errands, indoor ventilation windows, and protective mask usage for children and elderly relatives before smog peaks.</p>
+</div>
+</div>
+<div class="bg-tertiary-fixed rounded-xl shadow-sm overflow-hidden flex flex-col transition-transform duration-300 hover:-translate-y-1">
+<div class="h-0.5 w-full bg-secondary-fixed-dim"></div>
+<div class="p-space-lg flex flex-col gap-space-md">
+<div class="w-12 h-12 rounded-lg bg-primary-container/10 text-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-[28px]">school</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-tertiary-fixed">Schools</h3>
+<p class="font-body-md text-body-md text-on-tertiary-fixed-variant">Schedule outdoor sports, recess, and assembly activities using 24-hour PM2.5 forecasts to safeguard student respiratory health.</p>
+</div>
+</div>
+<div class="bg-tertiary-fixed rounded-xl shadow-sm overflow-hidden flex flex-col transition-transform duration-300 hover:-translate-y-1">
+<div class="h-0.5 w-full bg-secondary-fixed-dim"></div>
+<div class="p-space-lg flex flex-col gap-space-md">
+<div class="w-12 h-12 rounded-lg bg-primary-container/10 text-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-[28px]">engineering</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-tertiary-fixed">Workers</h3>
+<p class="font-body-md text-body-md text-on-tertiary-fixed-variant">Optimize outdoor shift timing and respirator protocols for commuters, construction crews, and delivery personnel across the city.</p>
+</div>
+</div>
+</div>
+</section>
+</div>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const counters = document.querySelectorAll('[data-counter]');
+    counters.forEach((el) => {
+      const target = parseInt(el.getAttribute('data-counter'), 10);
+      if (isNaN(target)) return;
+      let current = 0;
+      const step = Math.max(1, Math.ceil(target / 24));
+      const timer = setInterval(() => {
+        current += step;
+        if (current >= target) {
+          el.textContent = target;
+          clearInterval(timer);
+        } else {
+          el.textContent = current;
+        }
+      }, 20);
+    });
+  });
+</script>
+<script>
+(function () {
+  var COLORS = {
+    Good: ['#cfe5b8', '#1f3a10'],
+    Moderate: ['#fed255', '#584400'],
+    Unhealthy: ['#b0213a', '#ffffff'],
+    Hazardous: ['#570013', '#ffffff']
+  };
+  fetch('tomorrow_alert.json', { cache: 'no-store' })
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function (a) {
+      var c = COLORS[a.category] || COLORS.Moderate;
+      var badge = document.getElementById('cat-badge');
+      badge.style.background = c[0];
+      badge.style.color = c[1];
+      document.getElementById('cat-text').textContent = a.category.toUpperCase();
+      document.getElementById('pm-value').textContent = Math.round(a.predicted_pm25);
+      document.getElementById('advice').textContent = a.advice;
+      document.getElementById('fc-date').textContent = a.forecast_for;
+      document.getElementById('based-day').textContent = a.based_on_day;
+    })
+    .catch(function () {
+      document.getElementById('advice').textContent = 'Forecast file not found. Open this site with Live Server (port 5500) after running 06_predict_tomorrow.py.';
+    });
+})();
+</script></div></main><footer class="w-full bg-surface-container-low border-t border-secondary/30 py-space-lg"><div class="max-w-7xl mx-auto px-margin text-center font-body-sm text-body-sm text-on-surface-variant">Air University, Aerospace and Aviation Campus, Kamra | BSCS-VII | Data Science Semester Project.</div></footer></body></html>

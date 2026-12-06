@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Predict PM2.5 | Lahore Air Quality</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = { theme: { extend: { colors: {
+  primary: "#570013", "primary-container": "#800020", "secondary-container": "#fed255",
+  surface: "#fff8f7", "surface-low": "#fff0f0", "on-surface": "#3d0411", "on-surface-variant": "#584141"
+}, fontFamily: { serif: ["Playfair Display", "serif"], sans: ["Inter", "sans-serif"] } } } };
+</script>
+<style>body{font-family:Inter,sans-serif}</style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen">
+
+<header class="bg-primary-container">
+  <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+    <a href="index.html" class="text-white font-semibold">Lahore Air Quality Prediction System</a>
+    <nav class="hidden md:flex gap-6 text-white text-sm">
+      <a href="index.html" class="hover:text-secondary-container">Home</a>
+      <a href="predict.html" class="text-secondary-container border-b-2 border-secondary-container pb-1" aria-current="page">Predict</a>
+      <a href="history.html" class="hover:text-secondary-container">History</a>
+      <a href="data.html" class="hover:text-secondary-container">Data</a>
+      <a href="analysis.html" class="hover:text-secondary-container">Analysis</a>
+      <a href="model-results.html" class="hover:text-secondary-container">Model Results</a>
+      <a href="about.html" class="hover:text-secondary-container">About</a>
+    </nav>
+  </div>
+</header>
+
+<main class="max-w-6xl mx-auto px-6 py-12 space-y-10">
+  <section>
+    <h1 class="font-serif text-4xl text-primary mt-2">Predict PM2.5 and AQI category</h1>
+    <p class="mt-3 max-w-3xl text-on-surface-variant">Enter today's values below. The page runs the same trained models as the daily forecast (Linear Regression for PM2.5, Decision Tree for the category) and shows the predicted PM2.5 for the next day. Results are calculated in your browser; nothing is sent to a server.</p>
+  </section>
+
+  <form id="form" class="grid md:grid-cols-2 gap-6 bg-white rounded-xl p-6 shadow-sm" novalidate>
+    <fieldset class="space-y-4">
+      <legend class="font-serif text-xl text-primary mb-2">Air quality (µg/m³)</legend>
+      <label class="block text-sm">Today's average PM2.5
+        <input name="pm2_5" type="number" step="0.1" min="0" max="1000" required class="mt-1 w-full border rounded-lg px-3 py-2"/></label>
+      <label class="block text-sm">Average PM2.5 of the last 3 days (including today)
+        <input name="pm25_roll3" type="number" step="0.1" min="0" max="1000" required class="mt-1 w-full border rounded-lg px-3 py-2"/></label>
+      <label class="block text-sm">Yesterday's average PM2.5
+        <input name="pm25_lag1" type="number" step="0.1" min="0" max="1000" required class="mt-1 w-full border rounded-lg px-3 py-2"/></label>
+      <label class="block text-sm">Today's average PM10
+        <input name="pm10" type="number" step="0.1" min="0" max="2000" required class="mt-1 w-full border rounded-lg px-3 py-2"/></label>
+      <label class="block text-sm">Today's average NO₂
+        <input name="no2" type="number" step="0.1" min="0" max="500" required class="mt-1 w-full border rounded-lg px-3 py-2"/></label>
+    </fieldset>
+
+    <fieldset class="space-y-4">
+      <legend class="font-serif text-xl text-primary mb-2">Weather and date</legend>
+      <label class="block text-sm">Temperature (°C)
+        <input name="temperature" type="number" step="0.1" min="-10" max="50" required class="mt-1 w-full border rounded-lg px-3 py-2"/></label>
+      <label class="block text-sm">Relative humidity (%)
+        <input name="humidity" type="number" step="1" min="0" max="100" required class="mt-1 w-full border rounded-lg px-3 py-2"/></label>
+      <label class="block text-sm">Wind speed (km/h)
+        <input name="wind_speed" type="number" step="0.1" min="0" max="100" required class="mt-1 w-full border rounded-lg px-3 py-2"/></label>
+      <label class="block text-sm">Rainfall (mm)
+        <input name="rainfall" type="number" step="0.1" min="0" max="200" required class="mt-1 w-full border rounded-lg px-3 py-2"/></label>
+      <label class="block text-sm">Month
+        <select name="month" class="mt-1 w-full border rounded-lg px-3 py-2">
+          <option value="1">January</option><option value="2">February</option><option value="3">March</option><option value="4">April</option><option value="5">May</option><option value="6">June</option><option value="7">July</option><option value="8">August</option><option value="9">September</option><option value="10">October</option><option value="11">November</option><option value="12">December</option>
+        </select></label>
+      <label class="block text-sm">Day of the week
+        <select name="day_of_week" class="mt-1 w-full border rounded-lg px-3 py-2">
+          <option value="0">Monday</option><option value="1">Tuesday</option><option value="2">Wednesday</option><option value="3">Thursday</option><option value="4">Friday</option><option value="5">Saturday</option><option value="6">Sunday</option>
+        </select></label>
+    </fieldset>
+
+    <div class="md:col-span-2 flex flex-wrap items-center gap-4">
+      <button type="submit" class="bg-primary-container text-white px-6 py-2.5 rounded-lg font-semibold hover:bg-primary">Predict</button>
+      <button type="button" id="example" class="text-primary underline text-sm">Fill an example</button>
+      <p id="errors" class="text-red-700 text-sm w-full" role="alert"></p>
+    </div>
+  </form>
+
+  <section id="result" class="hidden bg-white rounded-xl p-6 shadow-sm space-y-3">
+    <h2 class="font-serif text-2xl text-primary">Prediction for the next day</h2>
+    <p class="text-lg">Predicted PM2.5: <strong id="pm"></strong> µg/m³</p>
+    <p class="text-lg">AQI category (from the predicted PM2.5): <strong id="cat"></strong></p>
+    <p class="text-sm text-on-surface-variant">Decision Tree classifier says: <span id="dt"></span></p>
+    <p id="advice" class="italic"></p>
+    <p id="note" class="hidden text-sm text-amber-800 bg-amber-50 rounded-lg p-3"></p>
+  </section>
+
+  <p id="meta" class="text-sm text-on-surface-variant"></p>
+</main>
+
+<footer class="bg-surface-low border-t py-6 text-center text-sm text-on-surface-variant">
+  Data Science Semester Project, BSCS-VII, Air University Kamra. Team: Maiza Fatima, Aatiqa Qadeer, Tayyaba Shaheen.
+</footer>
+
+<script>
+// ---- Model code (same maths as scikit-learn, using model_params.json) ----
+function scaleRow(x, p) {
+  return p.features.map((f, i) => (x[f] - p.scaler_mean[i]) / p.scaler_scale[i]);
+}
+function linearPredict(s, p) {
+  let v = p.lr_intercept;
+  for (let i = 0; i < s.length; i++) v += p.lr_coef[i] * s[i];
+  return v;
+}
+function treePredict(s, p) {
+  const t = p.tree;
+  let n = 0;
+  while (t.children_left[n] !== -1) {
+    n = s[t.feature[n]] <= t.threshold[n] ? t.children_left[n] : t.children_right[n];
+  }
+  return t.leaf_class[n];
+}
+function category(pm) {
+  if (pm <= 9.0) return "Good";
+  if (pm <= 35.4) return "Moderate";
+  if (pm <= 150.4) return "Unhealthy";
+  return "Hazardous";
+}
+const ADVICE = {
+  Good: "Air is clean. Normal outdoor activity is safe.",
+  Moderate: "Sensitive people should limit long outdoor activity.",
+  Unhealthy: "Wear an N95 mask and avoid prolonged outdoor activity. Keep children indoors.",
+  Hazardous: "Stay indoors. Keep windows closed and avoid all outdoor activity."
+};
+const RANGES = {
+  pm2_5: [0, 1000], pm25_roll3: [0, 1000], pm25_lag1: [0, 1000], pm10: [0, 2000], no2: [0, 500],
+  temperature: [-10, 50], humidity: [0, 100], wind_speed: [0, 100], rainfall: [0, 200]
+};
+const LABELS_EN = {
+  pm2_5: "today's PM2.5", pm25_roll3: "3-day average PM2.5", pm25_lag1: "yesterday's PM2.5",
+  pm10: "PM10", no2: "NO₂", temperature: "temperature", humidity: "humidity",
+  wind_speed: "wind speed", rainfall: "rainfall"
+};
+
+// ---- Form handling ----
+const form = document.getElementById("form");
+const errorsEl = document.getElementById("errors");
+
+function readInput() {
+  const raw = Object.fromEntries(new FormData(form).entries());
+  const out = {}, problems = [];
+  for (const key of Object.keys(RANGES)) {
+    const text = (raw[key] ?? "").trim();
+    if (text === "") { problems.push(`Please enter ${LABELS_EN[key]}.`); continue; }
+    const v = Number(text);
+    const [lo, hi] = RANGES[key];
+    if (!Number.isFinite(v)) problems.push(`${LABELS_EN[key]} must be a number.`);
+    else if (v < lo || v > hi) problems.push(`${LABELS_EN[key]} must be between ${lo} and ${hi}.`);
+    else out[key] = v;
+  }
+  out.month = Number(raw.month);
+  out.day_of_week = Number(raw.day_of_week);
+  return { values: out, problems };
+}
+
+async function loadParams() {
+  const r = await fetch("model_params.json", { cache: "no-store" });
+  if (!r.ok) throw new Error("model_params.json not found");
+  return r.json();
+}
+
+let params = null;
+loadParams().then(p => {
+  params = p;
+  document.getElementById("meta").textContent =
+    `Models trained on ${p.trained_on_days} days of data (last training day ${p.last_training_day}).`;
+}).catch(() => {
+  document.getElementById("meta").textContent =
+    "Model file not found. Make sure model_params.json is in the same folder as this page.";
+});
+
+form.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const { values, problems } = readInput();
+  errorsEl.textContent = problems.join(" ");
+  document.getElementById("result").classList.add("hidden");
+  if (problems.length) return;
+  if (values.pm25_roll3 < 0) return;
+  if (!params) { errorsEl.textContent = "Model is still loading, please try again."; return; }
+
+  const s = scaleRow(values, params);
+  const pm = linearPredict(s, params);
+  const cat = category(Math.max(0, pm));
+  const dt = treePredict(s, params);
+
+  document.getElementById("pm").textContent = pm.toFixed(1);
+  document.getElementById("cat").textContent = cat;
+  document.getElementById("dt").textContent = dt;
+  document.getElementById("advice").textContent = ADVICE[cat];
+  const note = document.getElementById("note");
+  if (dt !== cat) {
+    note.textContent = "The two models disagree for this input. The category shown above follows the predicted PM2.5 value.";
+    note.classList.remove("hidden");
+  } else {
+    note.classList.add("hidden");
+  }
+  document.getElementById("result").classList.remove("hidden");
+});
+
+document.getElementById("example").addEventListener("click", () => {
+  const ex = { pm2_5: 120, pm25_roll3: 110, pm25_lag1: 100, pm10: 180, no2: 45,
+               temperature: 14, humidity: 70, wind_speed: 4, rainfall: 0, month: 12, day_of_week: 2 };
+  for (const [k, v] of Object.entries(ex)) form.elements[k].value = v;
+});
+</script>
+</body>
+</html>

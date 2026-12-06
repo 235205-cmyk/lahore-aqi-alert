@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><title>Lahore Air Quality Prediction System</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Playfair+Display:wght@600;700&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Playfair+Display:wght@100..900&display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"tertiary-fixed":"#ece2cb","secondary-container":"#fed255","surface-container-highest":"#ffdadc","on-primary":"#ffffff","inverse-on-surface":"#ffeced","outline":"#8c7071","primary-fixed":"#ffdada","surface-tint":"#af2b3e","on-primary-fixed-variant":"#8e0f28","on-tertiary-container":"#b0a893","surface-container-high":"#ffe1e3","on-secondary-fixed-variant":"#584400","on-secondary-fixed":"#241a00","on-surface-variant":"#584141","surface-container-low":"#fff0f0","primary":"#570013","primary-fixed-dim":"#ffb3b5","on-primary-fixed":"#40000b","secondary":"#755b00","outline-variant":"#e0bfbf","error":"#ba1a1a","on-tertiary":"#ffffff","on-secondary-container":"#735a00","on-background":"#3d0411","on-secondary":"#ffffff","inverse-primary":"#ffb3b5","secondary-fixed":"#ffe08e","on-surface":"#3d0411","background":"#fff8f7","on-error":"#ffffff","tertiary-container":"#423d2d","tertiary-fixed-dim":"#cfc6b0","on-tertiary-fixed":"#201b0d","error-container":"#ffdad6","on-tertiary-fixed-variant":"#4c4636","secondary-fixed-dim":"#ecc246","surface-container":"#ffe9e9","on-error-container":"#93000a","surface-variant":"#ffdadc","surface-container-lowest":"#ffffff","tertiary":"#2c2718","on-primary-container":"#ff828a","inverse-surface":"#591a25","primary-container":"#800020","surface-dim":"#ffced1","surface":"#fff8f7","surface-bright":"#fff8f7"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"gutter":"1.5rem","space-xs":"0.25rem","space-md":"1rem","space-xl":"2.5rem","space-lg":"1.5rem","margin":"2rem","space-sm":"0.5rem"},"fontFamily":{"label-lg":["Inter"],"title-md":["Inter"],"title-lg":["Inter"],"label-sm":["Inter"],"display-lg":["Playfair Display"],"display-lg-mobile":["Playfair Display"],"headline-lg":["Playfair Display"],"headline-md":["Playfair Display"],"body-md":["Inter"],"headline-sm":["Playfair Display"],"body-lg":["Inter"],"body-sm":["Inter"],"headline-lg-mobile":["Playfair Display"]},"fontSize":{"label-lg":["14px",{"lineHeight":"20px","letterSpacing":"0.02em","fontWeight":"600"}],"title-md":["16px",{"lineHeight":"24px","fontWeight":"600"}],"title-lg":["20px",{"lineHeight":"28px","fontWeight":"600"}],"label-sm":["12px",{"lineHeight":"16px","letterSpacing":"0.04em","fontWeight":"600"}],"display-lg":["48px",{"lineHeight":"56px","letterSpacing":"-0.02em","fontWeight":"700"}],"display-lg-mobile":["32px",{"lineHeight":"40px","letterSpacing":"-0.01em","fontWeight":"700"}],"headline-lg":["36px",{"lineHeight":"44px","letterSpacing":"-0.01em","fontWeight":"600"}],"headline-md":["28px",{"lineHeight":"36px","fontWeight":"600"}],"body-md":["16px",{"lineHeight":"26px","fontWeight":"400"}],"headline-sm":["22px",{"lineHeight":"30px","fontWeight":"600"}],"body-lg":["18px",{"lineHeight":"28px","fontWeight":"400"}],"body-sm":["14px",{"lineHeight":"22px","fontWeight":"400"}],"headline-lg-mobile":["28px",{"lineHeight":"36px","fontWeight":"600"}]}}}};</script></head><body class="bg-surface font-body-md text-body-md text-on-surface"><header class="fixed top-0 w-full z-50 bg-primary-container shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 max-w-7xl mx-auto px-margin flex items-center justify-between gap-gutter"><a class="font-title-lg text-title-lg text-on-primary tracking-tight whitespace-nowrap" data-path="home" href="index.html"><img src="assets/au-logo.png" alt="Air University logo" class="h-10 w-auto inline-block mr-3 align-middle" style="mix-blend-mode: screen"/>Lahore Air Quality Prediction System</a><div class="flex items-center gap-space-lg"><nav class="hidden md:flex items-center gap-space-lg" data-active-classes="text-secondary-container border-b-2 border-secondary-container pb-1"><a class="font-label-lg text-label-lg text-on-primary hover:text-secondary-container transition-colors" data-path="home" href="index.html">Home</a><a class="font-label-lg text-label-lg text-on-primary hover:text-secondary-container transition-colors" data-path="data" href="data.html">Data</a><a class="font-label-lg text-label-lg text-on-primary hover:text-secondary-container transition-colors" data-path="analysis" href="analysis.html">Analysis</a><a class="font-label-lg text-label-lg text-on-primary hover:text-secondary-container transition-colors" data-path="model-results" href="model-results.html">Model Results</a><a aria-current="page" class="font-label-lg transition-colors text-secondary-container border-b-2 border-secondary-container pb-1" data-path="about" href="about.html">About</a><a class="font-label-lg text-label-lg text-on-primary hover:text-secondary-container transition-colors" href="predict.html">Predict</a><a class="font-label-lg text-label-lg text-on-primary hover:text-secondary-container transition-colors" href="history.html">History</a></nav><button aria-label="Open menu" class="md:hidden text-on-primary flex items-center justify-center" type="button"><span class="material-symbols-outlined">menu</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-16 bg-surface min-h-screen"><div class="max-w-7xl mx-auto px-margin py-space-xl"><div class="flex flex-col w-full">
+<!-- Editorial Header & Problem Statement -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-start pb-space-xl">
+<div class="lg:col-span-5 flex flex-col gap-space-md">
+<div class="flex items-center gap-space-sm">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-secondary">01 / Project Charter</span>
+<span class="h-px w-8 bg-secondary-container"></span>
+</div>
+<h2 class="font-display-lg text-display-lg text-on-surface leading-tight">
+        Scientific Rigor for Cleaner Skies
+      </h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">
+        An academic data science initiative developed at Air University, Aerospace and Aviation Campus, Kamra, dedicated to forecasting particulate matter and atmospheric shifts across Lahore.
+      </p>
+<div class="mt-space-sm flex items-center gap-space-md">
+<div class="px-space-md py-space-xs rounded-full bg-primary-container text-on-primary font-label-sm text-label-sm">
+          BSCS-VII
+        </div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Data Science Semester Project</span>
+</div>
+</div>
+<div class="lg:col-span-7 lg:pl-space-lg">
+<div class="bg-surface-container-low rounded-xl p-space-xl shadow-sm relative overflow-hidden">
+<div class="absolute top-0 right-0 w-32 h-32 bg-gradient-to-bl from-secondary-container/20 to-transparent rounded-bl-full pointer-events-none"></div>
+<div class="border-l-4 border-secondary pl-space-lg py-space-xs">
+<span class="material-symbols-outlined text-secondary text-[32px] mb-space-sm block" style="font-variation-settings: 'FILL' 1;">format_quote</span>
+<blockquote class="font-headline-sm text-headline-sm text-on-surface leading-relaxed">
+            Lahore consistently ranks among the most polluted cities globally, with hazardous winter smog events severely impacting public health, visibility, and economic productivity. Traditional reactive monitoring fails to provide actionable lead time. This system bridges that gap by leveraging historical meteorological and pollutant telemetry to deliver accurate, localized AQI forecasts.
+          </blockquote>
+<footer class="mt-space-md font-label-lg text-label-lg text-secondary">
+            — Problem Statement & Research Motivation
+          </footer>
+</div>
+</div>
+</div>
+</section>
+<!-- Why it matters -->
+<section class="pb-space-xl">
+<div class="bg-tertiary-fixed rounded-xl p-space-xl shadow-sm flex flex-col gap-space-md">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-secondary">Why This Matters</span>
+<p class="font-body-lg text-body-lg text-on-tertiary-fixed">Air pollution is a serious environmental and public health issue in Pakistan. It causes harmful health effects, reduces quality of life, and poses risks to people living in urban areas. According to Human Rights Watch (2024), more than 140,000 people in Pakistan died due to air pollution in 2019. This highlights the need for effective data-driven solutions to monitor air pollution, identify affected areas, and support better environmental decision-making.</p>
+<a class="font-body-sm text-body-sm text-primary underline" href="https://www.hrw.org/news/2024/11/19/pakistans-deadly-air-pollution-crisis" target="_blank" rel="noopener">Source: Human Rights Watch, Pakistan's deadly air pollution crisis (19 Nov 2024)</a>
+</div>
+</section>
+<!-- Methodology: CRISP-DM -->
+<section class="py-space-xl">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-space-md mb-space-xl">
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-secondary">02 / Methodology</span>
+<h3 class="font-headline-lg text-headline-lg text-on-surface mt-space-xs">CRISP-DM Framework</h3>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-md">
+        Our predictive pipeline follows the Cross-Industry Standard Process for Data Mining, ensuring reproducibility from raw telemetry to deployment.
+      </p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter">
+<!-- Step 1 -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm border-t-2 border-secondary-container hover:shadow-md transition-shadow flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-space-md">
+<span class="font-label-sm text-label-sm text-secondary bg-secondary-fixed px-space-sm py-space-xs rounded">PHASE 01</span>
+<span class="material-symbols-outlined text-primary-container">business_center</span>
+</div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface mb-space-sm">Business Understanding</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+            Defining public health objectives, establishing AQI threshold alerts, and aligning forecasting horizons with municipal decision-making needs.
+          </p>
+</div>
+</div>
+<!-- Step 2 -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm border-t-2 border-secondary-container hover:shadow-md transition-shadow flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-space-md">
+<span class="font-label-sm text-label-sm text-secondary bg-secondary-fixed px-space-sm py-space-xs rounded">PHASE 02</span>
+<span class="material-symbols-outlined text-primary-container">database</span>
+</div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface mb-space-sm">Data Understanding</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+            Exploratory analysis of hourly PM2.5, PM10, NO₂, and meteorological variables across Lahore to identify seasonal smog patterns and anomalies.
+          </p>
+</div>
+</div>
+<!-- Step 3 -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm border-t-2 border-secondary-container hover:shadow-md transition-shadow flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-space-md">
+<span class="font-label-sm text-label-sm text-secondary bg-secondary-fixed px-space-sm py-space-xs rounded">PHASE 03</span>
+<span class="material-symbols-outlined text-primary-container">cleaning_services</span>
+</div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface mb-space-sm">Data Preparation</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+            Handling missing sensor timestamps, normalizing atmospheric scales, and engineering lag features for temperature inversion and wind speed.
+          </p>
+</div>
+</div>
+<!-- Step 4 -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm border-t-2 border-secondary-container hover:shadow-md transition-shadow flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-space-md">
+<span class="font-label-sm text-label-sm text-secondary bg-secondary-fixed px-space-sm py-space-xs rounded">PHASE 04</span>
+<span class="material-symbols-outlined text-primary-container">model_training</span>
+</div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface mb-space-sm">Modeling</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+            Training regression models (Linear Regression, Random Forest), classification models (Logistic Regression, Decision Tree), and K-Means clustering on a time-ordered 80/20 split.
+          </p>
+</div>
+</div>
+<!-- Step 5 -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm border-t-2 border-secondary-container hover:shadow-md transition-shadow flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-space-md">
+<span class="font-label-sm text-label-sm text-secondary bg-secondary-fixed px-space-sm py-space-xs rounded">PHASE 05</span>
+<span class="material-symbols-outlined text-primary-container">analytics</span>
+</div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface mb-space-sm">Evaluation</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+            Benchmarking predictive accuracy using RMSE, MAE, and R² for regression, and accuracy and macro F1 for classification, including a separate winter test.
+          </p>
+</div>
+</div>
+<!-- Step 6 -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm border-t-2 border-secondary-container hover:shadow-md transition-shadow flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-space-md">
+<span class="font-label-sm text-label-sm text-secondary bg-secondary-fixed px-space-sm py-space-xs rounded">PHASE 06</span>
+<span class="material-symbols-outlined text-primary-container">rocket_launch</span>
+</div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface mb-space-sm">Deployment</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+            Running the forecasting pipeline once a day and publishing the next-day alert on a web dashboard for citizens and policymakers.
+          </p>
+</div>
+</div>
+</div>
+</section>
+<!-- Data Sources Section -->
+<section class="py-space-xl">
+<div class="bg-primary-container text-on-primary rounded-xl p-space-xl shadow-md grid grid-cols-1 lg:grid-cols-12 gap-gutter items-center relative overflow-hidden">
+<div class="absolute -right-12 -bottom-12 w-64 h-64 rounded-full bg-secondary-container/10 pointer-events-none"></div>
+<div class="lg:col-span-7 flex flex-col gap-space-md relative z-10">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-secondary-container">03 / Data Sources</span>
+<h3 class="font-headline-lg text-headline-lg text-on-primary">Open-Meteo Air Quality & Weather API</h3>
+<p class="font-body-md text-body-md text-primary-fixed">
+          All atmospheric telemetry, particulate concentrations (PM2.5, PM10), and meteorological covariates (temperature, relative humidity, wind speed, and rainfall) are sourced from the <strong class="text-secondary-container font-semibold">Open-Meteo API</strong>. Open-Meteo provides high-resolution, open-access Copernicus Atmosphere Monitoring Service (CAMS) reanalysis and forecast data tailored to Lahore's geographic coordinates.
+        </p>
+<div class="flex flex-wrap gap-space-sm pt-space-xs">
+<span class="px-space-md py-space-xs rounded-full bg-primary text-primary-fixed font-label-sm text-label-sm">Hourly Resolution</span>
+<span class="px-space-md py-space-xs rounded-full bg-primary text-primary-fixed font-label-sm text-label-sm">Copernicus CAMS Model Data</span>
+<span class="px-space-md py-space-xs rounded-full bg-primary text-primary-fixed font-label-sm text-label-sm">31.5204° N, 74.3587° E</span>
+</div>
+</div>
+<div class="lg:col-span-5 relative z-10">
+<div class="w-full h-56 bg-cover bg-center rounded-xl shadow-lg" data-location="Lahore, Pakistan" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuC1W71aCjxwIPef8hW-fdXa4qO9S698Srnaxcl2UP09fAJIJi-4r2FXcr4csc6F-OPUxhOWZ1aLFmB8fsehFHo_MnKEL-krcLalURrVrTpNvLVXYmY6-2XqYnVpq8GV_iRnLeAGsCE0wyun-XlagYHyK58xAQKxwin8J-khxhc-CoUMSeGQ866WvgOJyAmdvdfIXqZxCrN9GHIP2vt4D1rXQ9g-RuLHjJQTkkI_9_zS')"></div>
+</div>
+</div>
+</section>
+<!-- Team Section -->
+<section class="pt-space-xl pb-space-md">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-space-md mb-space-xl">
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-secondary">04 / Research Team</span>
+<h3 class="font-headline-lg text-headline-lg text-on-surface mt-space-xs">Project Contributors</h3>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Department of Computer Science • BSCS-VII</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- Member 1 -->
+<div class="bg-tertiary-fixed rounded-xl p-space-lg shadow-sm border-t-2 border-secondary-container flex flex-col justify-between hover:-translate-y-1 transition-transform">
+<div class="flex items-start justify-between mb-space-lg">
+<div class="w-12 h-12 rounded-full bg-primary-container text-on-primary flex items-center justify-center font-headline-sm text-headline-sm">
+            <img src="team/maiza.jpg" alt="Maiza Fatima" class="w-full h-full object-cover rounded-full" onerror="this.style.display='none'"/>
+          </div>
+<span class="font-label-sm text-label-sm text-on-tertiary-fixed-variant bg-surface-container-lowest px-space-sm py-space-xs rounded">
+            Roll No: 235205
+          </span>
+</div>
+<div>
+<h4 class="font-headline-sm text-headline-sm text-on-tertiary-fixed">Maiza Fatima</h4>
+<a class="font-body-sm text-body-sm text-primary underline mt-space-xs inline-block" href="mailto:235205@aack.au.edu.pk">235205@aack.au.edu.pk</a>
+</div>
+</div>
+<!-- Member 2 -->
+<div class="bg-tertiary-fixed rounded-xl p-space-lg shadow-sm border-t-2 border-secondary-container flex flex-col justify-between hover:-translate-y-1 transition-transform">
+<div class="flex items-start justify-between mb-space-lg">
+<div class="w-12 h-12 rounded-full bg-primary-container text-on-primary flex items-center justify-center font-headline-sm text-headline-sm">
+            <img src="team/aatiqa.jpg" alt="Aatiqa Qadeer" class="w-full h-full object-cover rounded-full" onerror="this.style.display='none'"/>
+          </div>
+<span class="font-label-sm text-label-sm text-on-tertiary-fixed-variant bg-surface-container-lowest px-space-sm py-space-xs rounded">
+            Roll No: 235125
+          </span>
+</div>
+<div>
+<h4 class="font-headline-sm text-headline-sm text-on-tertiary-fixed">Aatiqa Qadeer</h4>
+<a class="font-body-sm text-body-sm text-primary underline mt-space-xs inline-block" href="mailto:235125@aack.au.edu.pk">235125@aack.au.edu.pk</a>
+</div>
+</div>
+<!-- Member 3 -->
+<div class="bg-tertiary-fixed rounded-xl p-space-lg shadow-sm border-t-2 border-secondary-container flex flex-col justify-between hover:-translate-y-1 transition-transform">
+<div class="flex items-start justify-between mb-space-lg">
+<div class="w-12 h-12 rounded-full bg-primary-container text-on-primary flex items-center justify-center font-headline-sm text-headline-sm">
+            <img src="team/tayyaba.jpg" alt="Tayyaba Shaheen" class="w-full h-full object-cover rounded-full" onerror="this.style.display='none'"/>
+          </div>
+<span class="font-label-sm text-label-sm text-on-tertiary-fixed-variant bg-surface-container-lowest px-space-sm py-space-xs rounded">
+            Roll No: 235161
+          </span>
+</div>
+<div>
+<h4 class="font-headline-sm text-headline-sm text-on-tertiary-fixed">Tayyaba Shaheen</h4>
+<a class="font-body-sm text-body-sm text-primary underline mt-space-xs inline-block" href="mailto:235161@aack.au.edu.pk">235161@aack.au.edu.pk</a>
+</div>
+</div>
+</div>
+</section>
+</div></div></main><footer class="w-full bg-surface-container-low border-t border-secondary/30 py-space-lg"><div class="max-w-7xl mx-auto px-margin text-center font-body-sm text-body-sm text-on-surface-variant">Air University, Aerospace and Aviation Campus, Kamra | BSCS-VII | Data Science Semester Project.</div></footer></body></html>

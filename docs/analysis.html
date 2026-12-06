@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><title>Analysis | Lahore Air Quality Prediction System</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Playfair+Display:wght@100..900&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script>tailwind.config={theme:{extend:{colors:{"tertiary-fixed":"#ece2cb","secondary-container":"#fed255","on-primary":"#ffffff","surface-tint":"#af2b3e","on-tertiary-fixed-variant":"#4c4636","on-surface-variant":"#584141","surface-container-low":"#fff0f0","primary":"#570013","primary-fixed":"#ffdada","on-primary-fixed":"#40000b","secondary":"#755b00","secondary-fixed":"#ffe08e","on-secondary-fixed":"#241a00","on-secondary":"#ffffff","outline-variant":"#e0bfbf","on-surface":"#3d0411","surface-container":"#ffe9e9","surface-container-high":"#ffe1e3","surface-container-lowest":"#ffffff","tertiary":"#2c2718","on-tertiary":"#ffffff","primary-container":"#800020","on-primary-container":"#ff828a","surface":"#fff8f7","on-tertiary-fixed":"#201b0d","secondary-fixed-dim":"#ecc246","on-primary-fixed-variant":"#8e0f28"},fontFamily:{serif:["Playfair Display","serif"],sans:["Inter","sans-serif"]}}}};</script></head>
+<body class="bg-surface font-sans text-on-surface">
+
+<header class="fixed top-0 w-full z-50 bg-primary-container shadow">
+  <div class="h-16 max-w-7xl mx-auto px-6 flex items-center justify-between gap-6">
+    <a class="font-serif text-lg text-on-primary whitespace-nowrap" href="index.html"><img src="assets/au-logo.png" alt="Air University logo" class="h-10 w-auto inline-block mr-3 align-middle" style="mix-blend-mode: screen"/>Lahore Air Quality Prediction System</a>
+    <nav class="hidden md:flex items-center gap-6 text-sm text-on-primary">
+      <a class="hover:text-secondary-container" href="index.html">Home</a>
+      <a class="hover:text-secondary-container" href="data.html">Data</a>
+      <a class="text-secondary-container border-b-2 border-secondary-container pb-1" aria-current="page" href="analysis.html">Analysis</a>
+      <a class="hover:text-secondary-container" href="model-results.html">Model Results</a>
+      <a class="hover:text-secondary-container" href="about.html">About</a><a class="hover:text-secondary-container" href="predict.html">Predict</a><a class="hover:text-secondary-container" href="history.html">History</a>
+    </nav>
+  </div>
+</header>
+
+<main class="w-full pt-16 bg-surface min-h-screen">
+<div class="max-w-7xl mx-auto px-6 py-10 flex flex-col gap-10">
+
+  <!-- Header -->
+  <section class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+    <div class="flex flex-col gap-2 max-w-2xl">
+      <span class="text-xs uppercase tracking-widest text-secondary">02 / Statistical Diagnostics</span>
+      <h1 class="font-serif text-4xl text-on-surface">Exploratory Data Analysis</h1>
+      <p class="text-on-surface-variant">What the 727 daily records show about PM2.5, weather, and seasons in Lahore.</p>
+    </div>
+    <div class="flex items-center gap-2 bg-tertiary-fixed px-4 py-2 rounded-lg shadow-sm self-start md:self-auto">
+      <span class="material-symbols-outlined text-primary-container text-[20px]">analytics</span>
+      <span class="text-xs font-semibold text-on-tertiary-fixed">N = 727 Daily Observations</span>
+    </div>
+  </section>
+
+  <!-- Key numbers -->
+  <section class="grid grid-cols-2 md:grid-cols-4 gap-4">
+    <div class="bg-tertiary-fixed rounded-xl p-5 shadow-sm">
+      <p class="text-xs uppercase tracking-wider text-on-tertiary-fixed-variant">Mean PM2.5</p>
+      <p class="font-serif text-3xl text-primary-container mt-1">71.9</p>
+      <p class="text-xs text-on-tertiary-fixed-variant mt-1">µg/m³</p>
+    </div>
+    <div class="bg-tertiary-fixed rounded-xl p-5 shadow-sm">
+      <p class="text-xs uppercase tracking-wider text-on-tertiary-fixed-variant">Median PM2.5</p>
+      <p class="font-serif text-3xl text-primary-container mt-1">58.6</p>
+      <p class="text-xs text-on-tertiary-fixed-variant mt-1">µg/m³</p>
+    </div>
+    <div class="bg-tertiary-fixed rounded-xl p-5 shadow-sm">
+      <p class="text-xs uppercase tracking-wider text-on-tertiary-fixed-variant">Range</p>
+      <p class="font-serif text-3xl text-primary-container mt-1">12.3 to 279.7</p>
+      <p class="text-xs text-on-tertiary-fixed-variant mt-1">µg/m³ (min to max)</p>
+    </div>
+    <div class="bg-tertiary-fixed rounded-xl p-5 shadow-sm">
+      <p class="text-xs uppercase tracking-wider text-on-tertiary-fixed-variant">Weekday vs Weekend</p>
+      <p class="font-serif text-3xl text-primary-container mt-1">72.0 vs 71.6</p>
+      <p class="text-xs text-on-tertiary-fixed-variant mt-1">p = 0.895 (no real difference)</p>
+    </div>
+  </section>
+
+  <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+    <!-- Panel 1: Monthly averages -->
+    <article class="flex flex-col bg-tertiary-fixed rounded-xl shadow-md overflow-hidden">
+      <div class="h-1 w-full bg-secondary-container"></div>
+      <div class="flex flex-col flex-1 p-6 gap-4">
+        <div class="flex items-start justify-between gap-4">
+          <div class="flex flex-col gap-1">
+            <span class="text-xs uppercase text-secondary">Fig 1.1 · Seasonal Variance</span>
+            <h2 class="font-serif text-xl text-on-tertiary-fixed">Average PM2.5 by Month</h2>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-primary-container text-on-primary text-xs whitespace-nowrap">Winter Peak</span>
+        </div>
+        <p class="text-sm text-on-tertiary-fixed-variant">Average daily PM2.5 for each month. January (139.9) and December (118.9) are the worst months. April (33.6) is the cleanest.</p>
+        <div class="relative bg-surface rounded-lg p-4 mt-auto shadow-sm">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs text-on-surface-variant">PM2.5 (µg/m³)</span>
+            <span class="text-xs text-primary-container">Dashed line: 35.5 (Unhealthy starts)</span>
+          </div>
+          <svg aria-label="Bar chart of average PM2.5 by month" class="w-full h-44 text-primary-container" role="img" viewBox="0 0 420 170">
+            <line stroke="currentColor" stroke-dasharray="3 3" stroke-opacity="0.12" x1="36" x2="405" y1="25" y2="25"></line>
+            <line stroke="currentColor" stroke-dasharray="3 3" stroke-opacity="0.12" x1="36" x2="405" y1="65" y2="65"></line>
+            <line stroke="currentColor" stroke-dasharray="3 3" stroke-opacity="0.12" x1="36" x2="405" y1="105" y2="105"></line>
+            <line stroke="currentColor" stroke-opacity="0.2" x1="36" x2="405" y1="145" y2="145"></line>
+            <line stroke="#ecc246" stroke-dasharray="4 3" stroke-width="1.5" x1="36" x2="405" y1="116.6" y2="116.6"></line>
+            <text class="fill-on-surface-variant" font-size="9" text-anchor="end" x="30" y="29">150</text>
+            <text class="fill-on-surface-variant" font-size="9" text-anchor="end" x="30" y="69">100</text>
+            <text class="fill-on-surface-variant" font-size="9" text-anchor="end" x="30" y="109">50</text>
+            <text class="fill-on-surface-variant" font-size="9" text-anchor="end" x="30" y="148">0</text>
+            <rect fill="currentColor" height="111.9" width="20" x="40" y="33.1" rx="2"></rect>
+            <rect fill="currentColor" height="60.9" width="20" x="70" y="84.1" rx="2"></rect>
+            <rect fill="currentColor" height="33.4" width="20" x="100" y="111.6" rx="2" fill-opacity="0.6"></rect>
+            <rect fill="currentColor" height="26.9" width="20" x="130" y="118.1" rx="2" fill-opacity="0.6"></rect>
+            <rect fill="currentColor" height="42" width="20" x="160" y="103" rx="2" fill-opacity="0.6"></rect>
+            <rect fill="currentColor" height="43.6" width="20" x="190" y="101.4" rx="2" fill-opacity="0.6"></rect>
+            <rect fill="currentColor" height="47.8" width="20" x="220" y="97.2" rx="2" fill-opacity="0.6"></rect>
+            <rect fill="currentColor" height="42.6" width="20" x="250" y="102.4" rx="2" fill-opacity="0.6"></rect>
+            <rect fill="currentColor" height="41" width="20" x="280" y="104" rx="2" fill-opacity="0.6"></rect>
+            <rect fill="currentColor" height="54.6" width="20" x="310" y="90.4" rx="2" fill-opacity="0.6"></rect>
+            <rect fill="currentColor" height="91.4" width="20" x="340" y="53.6" rx="2"></rect>
+            <rect fill="currentColor" height="95.1" width="20" x="370" y="49.9" rx="2"></rect>
+            <g class="fill-on-surface-variant" font-size="9" text-anchor="middle">
+              <text x="50" y="160">Jan</text><text x="80" y="160">Feb</text><text x="110" y="160">Mar</text><text x="140" y="160">Apr</text><text x="170" y="160">May</text><text x="200" y="160">Jun</text><text x="230" y="160">Jul</text><text x="260" y="160">Aug</text><text x="290" y="160">Sep</text><text x="320" y="160">Oct</text><text x="350" y="160">Nov</text><text x="380" y="160">Dec</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </article>
+
+    <!-- Panel 2: Correlation matrix -->
+    <article class="flex flex-col bg-tertiary-fixed rounded-xl shadow-md overflow-hidden">
+      <div class="h-1 w-full bg-secondary-container"></div>
+      <div class="flex flex-col flex-1 p-6 gap-4">
+        <div class="flex items-start justify-between gap-4">
+          <div class="flex flex-col gap-1">
+            <span class="text-xs uppercase text-secondary">Fig 1.2 · Feature Matrix</span>
+            <h2 class="font-serif text-xl text-on-tertiary-fixed">Correlation Matrix (Pearson r)</h2>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-secondary text-on-secondary text-xs whitespace-nowrap">r</span>
+        </div>
+        <p class="text-sm text-on-tertiary-fixed-variant">PM2.5 rises with NO₂ (0.72) and PM10 (0.67). It falls as temperature (-0.59) and wind speed (-0.48) go up. Rainfall has only a weak link (-0.19).</p>
+        <div class="relative bg-surface rounded-lg p-4 mt-auto shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs text-on-surface-variant">Meteorological Drivers</span>
+            <div class="flex items-center gap-2 text-xs text-on-surface-variant">
+              <span>-1.0</span>
+              <span class="w-12 h-2 rounded-full bg-gradient-to-r from-secondary-container via-surface-container to-primary-container"></span>
+              <span>+1.0</span>
+            </div>
+          </div>
+          <div class="grid grid-cols-8 gap-1 text-center text-[10px] sm:text-xs">
+            <div></div>
+            <div class="text-on-surface-variant py-1">PM2.5</div>
+            <div class="text-on-surface-variant py-1">PM10</div>
+            <div class="text-on-surface-variant py-1">NO₂</div>
+            <div class="text-on-surface-variant py-1">Temp</div>
+            <div class="text-on-surface-variant py-1">Humid</div>
+            <div class="text-on-surface-variant py-1">Wind</div>
+            <div class="text-on-surface-variant py-1">Rain</div>
+
+            <div class="text-on-surface-variant flex items-center justify-end pr-1">PM2.5</div>
+            <div class="bg-primary-container text-on-primary py-2 rounded">1.00</div>
+            <div class="bg-primary-container text-on-primary py-2 rounded">0.67</div>
+            <div class="bg-primary-container text-on-primary py-2 rounded">0.72</div>
+            <div class="bg-secondary-fixed text-on-secondary-fixed py-2 rounded">-0.59</div>
+            <div class="bg-primary-fixed text-on-primary-fixed py-2 rounded">0.43</div>
+            <div class="bg-secondary-fixed text-on-secondary-fixed py-2 rounded">-0.48</div>
+            <div class="bg-surface-container text-on-surface py-2 rounded">-0.19</div>
+
+            <div class="text-on-surface-variant flex items-center justify-end pr-1">PM10</div>
+            <div class="bg-primary-container text-on-primary py-2 rounded">0.67</div>
+            <div class="bg-primary-container text-on-primary py-2 rounded">1.00</div>
+            <div class="bg-surface-container text-on-surface py-2 rounded">0.21</div>
+            <div class="bg-surface-container text-on-surface py-2 rounded">-0.11</div>
+            <div class="bg-surface-container text-on-surface py-2 rounded">0.12</div>
+            <div class="bg-surface-container text-on-surface py-2 rounded">-0.02</div>
+            <div class="bg-surface-container text-on-surface py-2 rounded">-0.14</div>
+
+            <div class="text-on-surface-variant flex items-center justify-end pr-1">NO₂</div>
+            <div class="bg-primary-container text-on-primary py-2 rounded">0.72</div>
+            <div class="bg-surface-container text-on-surface py-2 rounded">0.21</div>
+            <div class="bg-primary-container text-on-primary py-2 rounded">1.00</div>
+            <div class="bg-secondary-fixed text-on-secondary-fixed py-2 rounded">-0.57</div>
+            <div class="bg-primary-fixed text-on-primary-fixed py-2 rounded">0.32</div>
+            <div class="bg-secondary-container text-on-secondary-fixed py-2 rounded">-0.75</div>
+            <div class="bg-surface-container text-on-surface py-2 rounded">-0.25</div>
+
+            <div class="text-on-surface-variant flex items-center justify-end pr-1">Temp</div>
+            <div class="bg-secondary-fixed text-on-secondary-fixed py-2 rounded">-0.59</div>
+            <div class="bg-surface-container text-on-surface py-2 rounded">-0.11</div>
+            <div class="bg-secondary-fixed text-on-secondary-fixed py-2 rounded">-0.57</div>
+            <div class="bg-primary-container text-on-primary py-2 rounded">1.00</div>
+            <div class="bg-secondary-fixed text-on-secondary-fixed py-2 rounded">-0.48</div>
+            <div class="bg-primary-fixed text-on-primary-fixed py-2 rounded">0.35</div>
+            <div class="bg-surface-container text-on-surface py-2 rounded">0.08</div>
+
+            <div class="text-on-surface-variant flex items-center justify-end pr-1">Humid</div>
+            <div class="bg-primary-fixed text-on-primary-fixed py-2 rounded">0.43</div>
+            <div class="bg-surface-container text-on-surface py-2 rounded">0.12</div>
+            <div class="bg-primary-fixed text-on-primary-fixed py-2 rounded">0.32</div>
+            <div class="bg-secondary-fixed text-on-secondary-fixed py-2 rounded">-0.48</div>
+            <div class="bg-primary-container text-on-primary py-2 rounded">1.00</div>
+            <div class="bg-surface-container text-on-surface py-2 rounded">-0.25</div>
+            <div class="bg-primary-fixed text-on-primary-fixed py-2 rounded">0.32</div>
+
+            <div class="text-on-surface-variant flex items-center justify-end pr-1">Wind</div>
+            <div class="bg-secondary-fixed text-on-secondary-fixed py-2 rounded">-0.48</div>
+            <div class="bg-surface-container text-on-surface py-2 rounded">-0.02</div>
+            <div class="bg-secondary-container text-on-secondary-fixed py-2 rounded">-0.75</div>
+            <div class="bg-primary-fixed text-on-primary-fixed py-2 rounded">0.35</div>
+            <div class="bg-surface-container text-on-surface py-2 rounded">-0.25</div>
+            <div class="bg-primary-container text-on-primary py-2 rounded">1.00</div>
+            <div class="bg-primary-fixed text-on-primary-fixed py-2 rounded">0.32</div>
+
+            <div class="text-on-surface-variant flex items-center justify-end pr-1">Rain</div>
+            <div class="bg-surface-container text-on-surface py-2 rounded">-0.19</div>
+            <div class="bg-surface-container text-on-surface py-2 rounded">-0.14</div>
+            <div class="bg-surface-container text-on-surface py-2 rounded">-0.25</div>
+            <div class="bg-surface-container text-on-surface py-2 rounded">0.08</div>
+            <div class="bg-primary-fixed text-on-primary-fixed py-2 rounded">0.32</div>
+            <div class="bg-primary-fixed text-on-primary-fixed py-2 rounded">0.32</div>
+            <div class="bg-primary-container text-on-primary py-2 rounded">1.00</div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Panel 3: Day categories (full width) -->
+    <article class="lg:col-span-2 flex flex-col bg-tertiary-fixed rounded-xl shadow-md overflow-hidden">
+      <div class="h-1 w-full bg-secondary-container"></div>
+      <div class="flex flex-col p-6 gap-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div class="flex flex-col gap-1">
+            <span class="text-xs uppercase text-secondary">Fig 1.3 · Regime Classification</span>
+            <h2 class="font-serif text-xl text-on-tertiary-fixed">Day Categories by Daily PM2.5</h2>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <span class="px-3 py-1 rounded-full bg-surface-container text-on-surface">Good: 0%</span>
+            <span class="px-3 py-1 rounded-full bg-secondary-container text-on-secondary-fixed">Moderate: 15%</span>
+            <span class="px-3 py-1 rounded-full bg-primary-container text-on-primary">Unhealthy: 77%</span>
+            <span class="px-3 py-1 rounded-full bg-tertiary text-on-tertiary">Hazardous: 7%</span>
+          </div>
+        </div>
+        <p class="text-sm text-on-tertiary-fixed-variant max-w-3xl">Each day is placed in an AQI band using its daily PM2.5 average: Good up to 9.0, Moderate 9.1 to 35.4, Unhealthy 35.5 to 150.4, and Hazardous above 150.4 µg/m³. Most days in this dataset are Unhealthy, and no day was Good.</p>
+        <div class="flex flex-col gap-4 bg-surface rounded-lg p-4 shadow-sm">
+          <div class="w-full h-8 rounded-lg overflow-hidden flex shadow-sm">
+            <div class="bg-surface-container h-full" style="width: 0%"></div>
+            <div class="bg-secondary-container h-full flex items-center justify-center text-on-secondary-fixed text-xs font-semibold" style="width: 15.3%">15%</div>
+            <div class="bg-primary-container h-full flex items-center justify-center text-on-primary text-xs font-semibold" style="width: 77.4%">77%</div>
+            <div class="bg-tertiary h-full flex items-center justify-center text-on-tertiary text-xs font-semibold" style="width: 7.3%">7%</div>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-4 gap-3">
+            <div class="flex items-center justify-between p-3 rounded-lg bg-surface-container-low">
+              <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-surface-container"></span><span class="font-semibold text-on-surface">Good</span></div>
+              <span class="text-sm text-on-surface-variant">0 days</span>
+            </div>
+            <div class="flex items-center justify-between p-3 rounded-lg bg-surface-container-low">
+              <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-secondary-container"></span><span class="font-semibold text-on-surface">Moderate</span></div>
+              <span class="text-sm text-on-surface-variant">111 days</span>
+            </div>
+            <div class="flex items-center justify-between p-3 rounded-lg bg-surface-container-low">
+              <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-primary-container"></span><span class="font-semibold text-on-surface">Unhealthy</span></div>
+              <span class="text-sm text-on-surface-variant">563 days</span>
+            </div>
+            <div class="flex items-center justify-between p-3 rounded-lg bg-surface-container-low">
+              <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-tertiary"></span><span class="font-semibold text-on-surface">Hazardous</span></div>
+              <span class="text-sm text-on-surface-variant">53 days</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+  </section>
+</div>
+</main>
+
+<footer class="w-full bg-surface-container-low border-t border-secondary/30 py-6">
+  <div class="max-w-7xl mx-auto px-6 text-center text-sm text-on-surface-variant">Air University, Aerospace and Aviation Campus, Kamra | BSCS-VII | Data Science Semester Project.</div>
+</footer>
+</body></html>

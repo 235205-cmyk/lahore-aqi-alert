@@ -1,0 +1,58 @@
+test_period,model_type,model,metric,value
+Summer,Regression,Baseline (today = tomorrow),RMSE,17.396
+Summer,Regression,Baseline (today = tomorrow),MAE,12.822
+Summer,Regression,Baseline (today = tomorrow),R2,0.122
+Summer,Regression,Linear Regression,RMSE,15.419
+Summer,Regression,Linear Regression,MAE,11.832
+Summer,Regression,Linear Regression,R2,0.31
+Summer,Regression,Random Forest,RMSE,15.529
+Summer,Regression,Random Forest,MAE,11.689
+Summer,Regression,Random Forest,R2,0.3
+Summer,Regression,KNN (k=15),RMSE,17.874
+Summer,Regression,KNN (k=15),MAE,13.594
+Summer,Regression,KNN (k=15),R2,0.073
+Summer,Classification,Majority-class baseline,Accuracy,0.952
+Summer,Classification,Majority-class baseline,Macro F1,0.488
+Summer,Classification,Same category as today,Accuracy,0.959
+Summer,Classification,Same category as today,Macro F1,0.775
+Summer,Classification,Logistic Regression,Accuracy,0.856
+Summer,Classification,Logistic Regression,Macro F1,0.598
+Summer,Classification,Decision Tree,Accuracy,0.884
+Summer,Classification,Decision Tree,Macro F1,0.599
+Summer,Classification,KNN (k=15),Accuracy,0.938
+Summer,Classification,KNN (k=15),Macro F1,0.575
+Winter,Regression,Baseline (today = tomorrow),RMSE,26.529
+Winter,Regression,Baseline (today = tomorrow),MAE,20.695
+Winter,Regression,Baseline (today = tomorrow),R2,0.686
+Winter,Regression,Linear Regression,RMSE,25.198
+Winter,Regression,Linear Regression,MAE,19.929
+Winter,Regression,Linear Regression,R2,0.717
+Winter,Regression,KNN (k=15),RMSE,30.896
+Winter,Regression,KNN (k=15),MAE,23.678
+Winter,Regression,KNN (k=15),R2,0.574
+Winter,Classification,Majority-class baseline,Accuracy,0.767
+Winter,Classification,Majority-class baseline,Macro F1,0.289
+Winter,Classification,Same category as today,Accuracy,0.85
+Winter,Classification,Same category as today,Macro F1,0.544
+Winter,Classification,Logistic Regression,Accuracy,0.683
+Winter,Classification,Logistic Regression,Macro F1,0.543
+Winter,Classification,Logistic Regression,Recall Good,0.0
+Winter,Classification,Logistic Regression,Precision Good,0.0
+Winter,Classification,Logistic Regression,Recall Moderate,0.5
+Winter,Classification,Logistic Regression,Precision Moderate,0.2
+Winter,Classification,Logistic Regression,Recall Unhealthy,0.62
+Winter,Classification,Logistic Regression,Precision Unhealthy,0.95
+Winter,Classification,Logistic Regression,Recall Hazardous,0.923
+Winter,Classification,Logistic Regression,Precision Hazardous,0.436
+Winter,Classification,Decision Tree,Accuracy,0.833
+Winter,Classification,Decision Tree,Macro F1,0.551
+Winter,Classification,Decision Tree,Recall Good,0.0
+Winter,Classification,Decision Tree,Precision Good,0.0
+Winter,Classification,Decision Tree,Recall Moderate,0.0
+Winter,Classification,Decision Tree,Precision Moderate,0.0
+Winter,Classification,Decision Tree,Recall Unhealthy,0.837
+Winter,Classification,Decision Tree,Precision Unhealthy,0.939
+Winter,Classification,Decision Tree,Recall Hazardous,0.885
+Winter,Classification,Decision Tree,Precision Hazardous,0.676
+Winter,Classification,KNN (k=15),Accuracy,0.858
+Winter,Classification,KNN (k=15),Macro F1,0.516

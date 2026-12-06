@@ -1,0 +1,105 @@
+# Lahore Air Quality Prediction System
+
+Data Science Semester Project, BSCS-F23 (VII), Air University, Aerospace and Aviation Campus, Kamra.
+Instructor: Mustajab Hussain.
+
+**Team (registration numbers):** Maiza Fatima (235205), Aatiqa Qadeer (235125), Tayyaba Shaheen (235161).
+
+The system downloads two years of hourly air quality and weather data for Lahore, cleans it, trains prediction models, and publishes a next-day PM2.5 forecast and AQI category on a website. The forecast runs every day automatically (GitHub Actions). A browser page lets users enter their own values and get a prediction, and a history page compares past forecasts with what actually happened.
+
+## Problem and users
+
+Smog in Lahore (November to February) affects health, schools and outdoor work. Residents need to know whether the next day will be safe, and what to do. Intended users: citizens, parents and schools, outdoor workers, and policymakers.
+
+## Algorithms
+
+Only algorithms from the course's permitted list are used for the predictive models.
+
+| Task | Permitted models used | Benchmarks (not models) |
+|---|---|---|
+| Next-day PM2.5 (regression) | Linear Regression (final model), Random Forest, KNN | "Tomorrow = today" |
+| Next-day AQI category (classification) | Decision Tree (final model), Logistic Regression, KNN | Majority class, "same category as today" |
+
+Preprocessing: linear interpolation for short gaps (up to 3 hours), daily averages, lag and rolling features, standard scaling fitted on training data only, and a time-based 80/20 split (no shuffling, so no future data leaks into training). Evaluation: RMSE, MAE, R², accuracy, precision, recall, F1 and confusion matrices.
+
+## Folder structure
+
+```
+Lahore_AQI_Project/
+├── .github/workflows/daily.yml   Daily automatic update (GitHub Actions)
+├── aqi.py                        Shared AQI bands and advice (one rule for all scripts)
+├── 01_download_data.py           Downloads hourly air quality and weather data (Open-Meteo)
+├── 02_clean_data.py              Cleans data, daily values, features and targets
+├── 03_eda.py                     Exploratory analysis and charts
+├── 04_models.py                  Summer test (80/20 split): regression and classification
+├── 05_winter_test.py             Winter test (Nov 2025 to Feb 2026) and Power BI results file
+├── 06_predict_tomorrow.py        Daily forecast, forecast history, website files
+├── run_daily.bat                 Local daily run on Windows (optional)
+├── requirements.txt              Python packages
+├── data/                         Downloaded and cleaned data, results, forecast history
+├── figures/                      Charts used in the report
+├── docs/                         Website (GitHub Pages serves this folder)
+│   ├── index.html                Home: tomorrow's alert
+│   ├── predict.html              Enter values and get a prediction (runs in the browser)
+│   ├── history.html              Calendar of past forecasts vs actual values
+│   ├── data.html, analysis.html  Data and EDA
+│   ├── model-results.html        Model results and Power BI dashboard
+│   └── about.html                Project, method and team
+├── DS Semester Project.pbix      Power BI Desktop file
+└── Semester_Project_DS.pdf       Project report
+```
+
+## Run it on your computer
+
+Open the project folder in VS Code, open the terminal, and run (in this order):
+
+```
+pip install -r requirements.txt
+python 01_download_data.py
+python 02_clean_data.py
+python 03_eda.py
+python 04_models.py
+python 05_winter_test.py
+python 06_predict_tomorrow.py
+```
+
+Then open `docs/index.html` with VS Code Live Server (or the GitHub Pages link).
+
+## Daily automatic update
+
+`.github/workflows/daily.yml` runs every day at 08:00 Pakistan time (03:00 UTC). It:
+1. downloads the latest data (up to yesterday),
+2. rebuilds the cleaned dataset,
+3. retrains the models and writes tomorrow's forecast,
+4. fills in the actual PM2.5 for past forecasts and appends today's forecast to `data/forecast_history.csv`,
+5. commits the updated `data/` and `docs/` folders, so GitHub Pages publishes the new version.
+
+It can also be started by hand from the **Actions** tab (**Run workflow**). The computer does not need to be on.
+
+## Deploy with GitHub Pages
+
+1. Create a public repository, for example `lahore-aqi-alert`.
+2. Upload the **contents** of this folder to the repository root (so `.github` and `docs` are at the top level).
+3. In **Settings > Pages**, choose **Deploy from a branch**, branch `main`, folder `/docs`, and save.
+4. The site is then live at `https://<username>.github.io/lahore-aqi-alert/`.
+
+## Results summary
+
+Summer test (146 days): Linear Regression RMSE 15.42 µg/m³ (baseline 17.40, R² 0.31). Winter test (120 days): Linear Regression RMSE 25.20 (baseline 26.53, R² 0.72).
+
+Classification: the Decision Tree reaches accuracy 0.884 in the summer test and 0.833 in the winter test. The "same category as today" baseline is stronger on accuracy (0.959 and 0.850). The Decision Tree finds more Hazardous days in winter (recall 0.88 vs 0.73), which is the trade-off for health alerts. Full tables are on the Model Results page.
+
+## Limitations
+
+- Air quality values are modelled (Copernicus CAMS), not measured at ground stations.
+- Only weather and past pollution values are used. Traffic and industrial emissions are not included.
+- Winter results come from one season. The Good class has no days in the data.
+- The category uses simplified daily PM2.5 bands, not the full official AQI.
+
+## Power BI
+
+`DS Semester Project.pbix` is the Power BI Desktop file. It reads `data/lahore_daily_clean.csv` and `data/model_results_powerbi.csv`. After the data changes, open the file and choose **Home > Refresh**.
+
+## Data source
+
+Open-Meteo Air Quality API and Historical Weather API (https://open-meteo.com). Copernicus Atmosphere Monitoring Service (CAMS) model data.

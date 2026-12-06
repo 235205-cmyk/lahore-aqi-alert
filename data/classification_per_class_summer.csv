@@ -1,0 +1,21 @@
+model,class,support,precision,recall,f1
+Majority-class baseline,Good,0,0.0,0.0,0.0
+Majority-class baseline,Moderate,7,0.0,0.0,0.0
+Majority-class baseline,Unhealthy,139,0.952,1.0,0.975
+Majority-class baseline,Hazardous,0,0.0,0.0,0.0
+Same category as today,Good,0,0.0,0.0,0.0
+Same category as today,Moderate,7,0.571,0.571,0.571
+Same category as today,Unhealthy,139,0.978,0.978,0.978
+Same category as today,Hazardous,0,0.0,0.0,0.0
+Logistic Regression,Good,0,0.0,0.0,0.0
+Logistic Regression,Moderate,7,0.182,0.571,0.276
+Logistic Regression,Unhealthy,139,0.976,0.871,0.92
+Logistic Regression,Hazardous,0,0.0,0.0,0.0
+Decision Tree,Good,0,0.0,0.0,0.0
+Decision Tree,Moderate,7,0.188,0.429,0.261
+Decision Tree,Unhealthy,139,0.969,0.906,0.937
+Decision Tree,Hazardous,0,0.0,0.0,0.0
+KNN (k=15),Good,0,0.0,0.0,0.0
+KNN (k=15),Moderate,7,0.25,0.143,0.182
+KNN (k=15),Unhealthy,139,0.958,0.978,0.968
+KNN (k=15),Hazardous,0,0.0,0.0,0.0

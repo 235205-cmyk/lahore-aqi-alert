@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Forecast History | Lahore Air Quality</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = { theme: { extend: { colors: {
+  primary: "#570013", "primary-container": "#800020", "secondary-container": "#fed255",
+  surface: "#fff8f7", "surface-low": "#fff0f0", "on-surface": "#3d0411", "on-surface-variant": "#584141"
+}, fontFamily: { serif: ["Playfair Display", "serif"], sans: ["Inter", "sans-serif"] } } } };
+</script>
+<style>
+body{font-family:Inter,sans-serif}
+.cell{min-height:64px}
+.cat-Good{background:#cfe5b8}.cat-Moderate{background:#fed255}.cat-Unhealthy{background:#b0213a;color:#fff}.cat-Hazardous{background:#570013;color:#fff}
+</style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen">
+
+<header class="bg-primary-container">
+  <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+    <a href="index.html" class="text-white font-semibold">Lahore Air Quality Prediction System</a>
+    <nav class="hidden md:flex gap-6 text-white text-sm">
+      <a href="index.html" class="hover:text-secondary-container">Home</a>
+      <a href="predict.html" class="hover:text-secondary-container">Predict</a>
+      <a href="history.html" class="text-secondary-container border-b-2 border-secondary-container pb-1" aria-current="page">History</a>
+      <a href="data.html" class="hover:text-secondary-container">Data</a>
+      <a href="analysis.html" class="hover:text-secondary-container">Analysis</a>
+      <a href="model-results.html" class="hover:text-secondary-container">Model Results</a>
+      <a href="about.html" class="hover:text-secondary-container">About</a>
+    </nav>
+  </div>
+</header>
+
+<main class="max-w-6xl mx-auto px-6 py-12 space-y-10">
+  <section>
+    <h1 class="font-serif text-4xl text-primary mt-2">Forecast history</h1>
+    <p class="mt-3 max-w-3xl text-on-surface-variant">Each day the model makes a forecast for the next day. Pick a date on the calendar to see the forecast that was made for it, and the actual PM2.5 once that day has finished.</p>
+  </section>
+
+  <section id="summary" class="grid sm:grid-cols-3 gap-4"></section>
+
+  <section class="grid lg:grid-cols-3 gap-6">
+    <div class="lg:col-span-2 bg-white rounded-xl p-6 shadow-sm">
+      <div class="flex items-center justify-between mb-4">
+        <button id="prev" class="px-3 py-1 rounded-lg border hover:bg-surface-low" aria-label="Previous month">‹</button>
+        <h2 id="month" class="font-serif text-2xl text-primary"></h2>
+        <button id="next" class="px-3 py-1 rounded-lg border hover:bg-surface-low" aria-label="Next month">›</button>
+      </div>
+      <div class="grid grid-cols-7 gap-1 text-center text-xs font-semibold text-on-surface-variant mb-1">
+        <div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div><div>Sun</div>
+      </div>
+      <div id="grid" class="grid grid-cols-7 gap-1"></div>
+      <div class="flex flex-wrap gap-3 mt-4 text-xs">
+        <span><i class="inline-block w-3 h-3 cat-Good align-middle"></i> Good</span>
+        <span><i class="inline-block w-3 h-3 cat-Moderate align-middle"></i> Moderate</span>
+        <span><i class="inline-block w-3 h-3 cat-Unhealthy align-middle"></i> Unhealthy</span>
+        <span><i class="inline-block w-3 h-3 cat-Hazardous align-middle"></i> Hazardous</span>
+        <span class="text-on-surface-variant">Grey = no forecast saved for that day</span>
+      </div>
+    </div>
+
+    <aside id="detail" class="bg-white rounded-xl p-6 shadow-sm">
+      <h2 class="font-serif text-xl text-primary mb-3">Select a day</h2>
+      <p class="text-sm text-on-surface-variant">Click a date with a colour to see its forecast.</p>
+    </aside>
+  </section>
+
+  <p id="meta" class="text-sm text-on-surface-variant"></p>
+</main>
+
+<footer class="bg-surface-low border-t py-6 text-center text-sm text-on-surface-variant">
+  Data Science Semester Project, BSCS-VII, Air University Kamra. Team: Maiza Fatima, Aatiqa Qadeer, Tayyaba Shaheen.
+</footer>
+
+<script>
+const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+let records = [];        // one row per forecast day
+let byDay = {};          // "YYYY-MM-DD" -> record
+let shown = new Date();  // month being displayed
+
+function iso(d) {
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
+function fmt(v, digits = 1) {
+  return v === null || v === undefined || v === "" ? "–" : Number(v).toFixed(digits);
+}
+
+function renderSummary() {
+  const verified = records.filter(r => r.actual_pm25 !== null && r.actual_pm25 !== undefined);
+  const matches = verified.filter(r => r.category === r.actual_category).length;
+  const mae = verified.length
+    ? verified.reduce((s, r) => s + Math.abs(r.predicted_pm25 - r.actual_pm25), 0) / verified.length
+    : null;
+  const cards = [
+    ["Forecasts saved", records.length],
+    ["Days verified", verified.length],
+    ["Category correct", verified.length ? `${Math.round(100 * matches / verified.length)}%` : "–"],
+  ];
+  document.getElementById("summary").innerHTML = cards.map(([label, value]) =>
+    `<div class="bg-white rounded-xl p-5 shadow-sm"><div class="text-sm text-on-surface-variant">${label}</div>
+     <div class="font-serif text-3xl text-primary mt-1">${value}</div></div>`).join("") +
+    (mae !== null ? `<p class="sm:col-span-3 text-sm text-on-surface-variant">Average absolute error on verified days: ${mae.toFixed(1)} µg/m³.</p>` : "");
+}
+
+function renderCalendar() {
+  const y = shown.getFullYear(), m = shown.getMonth();
+  document.getElementById("month").textContent = `${MONTHS[m]} ${y}`;
+  const first = new Date(y, m, 1);
+  const offset = (first.getDay() + 6) % 7;            // Monday = 0
+  const days = new Date(y, m + 1, 0).getDate();
+  const cells = [];
+  for (let i = 0; i < offset; i++) cells.push("");
+  for (let d = 1; d <= days; d++) cells.push(d);
+  const grid = document.getElementById("grid");
+  grid.innerHTML = cells.map(d => {
+    if (!d) return `<div class="cell"></div>`;
+    const key = `${y}-${String(m + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+    const r = byDay[key];
+    const cls = r ? `cat-${r.actual_category || r.category}` : "bg-gray-100";
+    const mark = r && r.actual_pm25 != null ? (r.category === r.actual_category ? " ✓" : " ✗") : "";
+    return `<button data-day="${key}" class="cell ${cls} rounded-md text-sm p-1 text-left hover:ring-2 ring-primary">
+              <span class="font-semibold">${d}</span><span class="text-xs">${mark}</span></button>`;
+  }).join("");
+  grid.querySelectorAll("button[data-day]").forEach(b =>
+    b.addEventListener("click", () => showDetail(b.dataset.day)));
+}
+
+function showDetail(key) {
+  const r = byDay[key];
+  const el = document.getElementById("detail");
+  if (!r) {
+    el.innerHTML = `<h2 class="font-serif text-xl text-primary mb-3">${key}</h2>
+      <p class="text-sm text-on-surface-variant">No forecast was saved for this day.</p>`;
+    return;
+  }
+  const verified = r.actual_pm25 !== null && r.actual_pm25 !== undefined;
+  let status;
+  if (!verified) status = "Pending: the day has not finished yet.";
+  else status = r.category === r.actual_category ? "Category matched." : "Category did not match.";
+  el.innerHTML = `
+    <h2 class="font-serif text-xl text-primary mb-3">Forecast for ${r.forecast_for}</h2>
+    <dl class="text-sm space-y-2">
+      <div class="flex justify-between"><dt>Made on</dt><dd>${r.made_on}</dd></div>
+      <div class="flex justify-between"><dt>Predicted PM2.5</dt><dd>${fmt(r.predicted_pm25)} µg/m³</dd></div>
+      <div class="flex justify-between"><dt>Predicted category</dt><dd>${r.category}</dd></div>
+      <div class="flex justify-between"><dt>Decision Tree says</dt><dd>${r.dt_category || "–"}</dd></div>
+      <div class="flex justify-between"><dt>Actual PM2.5</dt><dd>${verified ? fmt(r.actual_pm25) + " µg/m³" : "not yet"}</dd></div>
+      <div class="flex justify-between"><dt>Actual category</dt><dd>${r.actual_category || "–"}</dd></div>
+      <div class="flex justify-between"><dt>Absolute error</dt><dd>${verified ? fmt(r.abs_error) + " µg/m³" : "–"}</dd></div>
+    </dl>
+    <p class="mt-4 text-sm font-semibold">${status}</p>`;
+}
+
+document.getElementById("prev").addEventListener("click", () => { shown = new Date(shown.getFullYear(), shown.getMonth() - 1, 1); renderCalendar(); });
+document.getElementById("next").addEventListener("click", () => { shown = new Date(shown.getFullYear(), shown.getMonth() + 1, 1); renderCalendar(); });
+
+fetch("forecast_history.json", { cache: "no-store" })
+  .then(r => { if (!r.ok) throw new Error("missing"); return r.json(); })
+  .then(data => {
+    records = data;
+    byDay = Object.fromEntries(data.map(r => [r.forecast_for, r]));
+    if (data.length) {
+      const last = data.map(r => r.forecast_for).sort().slice(-1)[0];
+      const [y, m] = last.split("-").map(Number);
+      shown = new Date(y, m - 1, 1);
+    }
+    renderSummary();
+    renderCalendar();
+    document.getElementById("meta").textContent = data.length
+      ? `Last updated from the daily run. ${data.length} forecasts saved.`
+      : "No forecasts saved yet.";
+  })
+  .catch(() => {
+    document.getElementById("meta").textContent = "Could not load forecast_history.json.";
+    renderCalendar();
+  });
+</script>
+</body>
+</html>
