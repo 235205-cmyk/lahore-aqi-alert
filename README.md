@@ -7,6 +7,13 @@ Instructor: Mustajab Hussain.
 
 The system downloads two years of hourly air quality and weather data for Lahore, cleans it, trains prediction models, and publishes a next-day PM2.5 forecast and AQI category on a website. The forecast runs every day automatically (GitHub Actions). A browser page lets users enter their own values and get a prediction, and a history page compares past forecasts with what actually happened.
 
+## Links
+
+- Live website: https://235205-cmyk.github.io/lahore-aqi-alert/
+- Project report: `Lahore_AQI_DS_Semester_Project_Report.pdf`
+- Presentation: `DataScience_SemesterProject.pptx`
+- Power BI file: `DS Semester Project.pbix`
+
 ## Problem and users
 
 Smog in Lahore (November to February) affects health, schools and outdoor work. Residents need to know whether the next day will be safe, and what to do. Intended users: citizens, parents and schools, outdoor workers, and policymakers.
@@ -46,7 +53,8 @@ Lahore_AQI_Project/
 │   ├── model-results.html        Model results and Power BI dashboard
 │   └── about.html                Project, method and team
 ├── DS Semester Project.pbix      Power BI Desktop file
-└── Semester_Project_DS.pdf       Project report
+├── Lahore_AQI_DS_Semester_Project_Report.pdf   Project report
+└── DataScience_SemesterProject.pptx            Presentation
 ```
 
 ## Run it on your computer
@@ -64,6 +72,10 @@ python 06_predict_tomorrow.py
 ```
 
 Then open `docs/index.html` with VS Code Live Server (or the GitHub Pages link).
+
+## Example
+
+Open the **Predict** page and click **Fill an example**. The page fills in sample values, then click **Predict**. The result shows the predicted PM2.5 (µg/m³), the AQI category, the advice, and a note if the two models disagree.
 
 ## Daily automatic update
 
