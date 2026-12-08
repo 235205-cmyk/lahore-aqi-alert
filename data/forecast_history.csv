@@ -1,2 +1,3 @@
 made_on,forecast_for,predicted_pm25,category,dt_category,actual_pm25,actual_category,abs_error
-2026-12-06,2026-12-07,70.0,Unhealthy,Unhealthy,,,
+2026-12-06,2026-12-07,70.0,Unhealthy,Unhealthy,66.9,Unhealthy,3.1
+2026-12-08,2026-12-09,91.3,Unhealthy,Unhealthy,,,
