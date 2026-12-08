@@ -5,6 +5,16 @@
   "predicted_pm25": 70.0,
   "category": "Unhealthy",
   "dt_category": "Unhealthy",
+  "actual_pm25": 66.9,
+  "actual_category": "Unhealthy",
+  "abs_error": 3.1
+ },
+ {
+  "made_on": "2026-12-08",
+  "forecast_for": "2026-12-09",
+  "predicted_pm25": 91.3,
+  "category": "Unhealthy",
+  "dt_category": "Unhealthy",
   "actual_pm25": null,
   "actual_category": null,
   "abs_error": null
