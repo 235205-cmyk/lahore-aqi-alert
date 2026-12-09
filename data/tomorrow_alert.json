@@ -1,7 +1,7 @@
 {
-  "forecast_for": "2026-12-09",
-  "based_on_day": "2026-12-08",
-  "predicted_pm25": 91.3,
+  "forecast_for": "2026-12-10",
+  "based_on_day": "2026-12-09",
+  "predicted_pm25": 81.7,
   "category": "Unhealthy",
   "dt_category": "Unhealthy",
   "advice": "Wear an N95 mask and avoid prolonged outdoor activity. Keep children indoors."
