@@ -7,5 +7,6 @@ made_on,forecast_for,predicted_pm25,category,dt_category,actual_pm25,actual_cate
 2026-12-12,2026-12-13,109.4,Unhealthy,Unhealthy,55.9,Unhealthy,53.5
 2026-12-13,2026-12-14,56.5,Unhealthy,Unhealthy,65.1,Unhealthy,8.6
 2026-12-14,2026-12-15,80.4,Unhealthy,Unhealthy,93.1,Unhealthy,12.7
-2026-12-16,2026-12-17,129.8,Unhealthy,Hazardous,,,
+2026-12-16,2026-12-17,129.8,Unhealthy,Hazardous,92.2,Unhealthy,37.6
 2026-12-17,2026-12-18,76.8,Unhealthy,Unhealthy,,,
+2026-12-18,2026-12-19,91.6,Unhealthy,Unhealthy,,,
