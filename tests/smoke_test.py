@@ -9,14 +9,20 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from aqi import category
+from aqi import LABELS, category
 
 assert category(9.0) == "Good"
+assert category(9.09) == "Good"
 assert category(9.1) == "Moderate"
 assert category(35.4) == "Moderate"
-assert category(35.5) == "Unhealthy"
-assert category(150.4) == "Unhealthy"
-assert category(150.5) == "Hazardous"
+assert category(35.49) == "Moderate"
+assert category(35.5) == "Unhealthy for Sensitive Groups"
+assert category(55.4) == "Unhealthy for Sensitive Groups"
+assert category(55.5) == "Unhealthy"
+assert category(125.4) == "Unhealthy"
+assert category(125.5) == "Very Unhealthy"
+assert category(225.4) == "Very Unhealthy"
+assert category(225.5) == "Hazardous"
 
 daily = pd.read_csv(ROOT / "data/lahore_daily_clean.csv", parse_dates=["date"])
 required = {
@@ -29,8 +35,8 @@ assert not daily.empty
 assert daily["date"].is_monotonic_increasing
 assert not daily[list(required)].isna().any().any()
 assert (daily[["pm2_5", "pm10", "no2"]] >= 0).all().all()
-assert set(daily["category"]).issubset({"Good", "Moderate", "Unhealthy", "Hazardous"})
-assert set(daily["target_next_category"]).issubset({"Good", "Moderate", "Unhealthy", "Hazardous"})
+assert set(daily["category"]).issubset({"Good", "Moderate", "Unhealthy for Sensitive Groups", "Unhealthy", "Very Unhealthy", "Hazardous"})
+assert set(daily["target_next_category"]).issubset(set(LABELS))
 assert daily["date"].duplicated().sum() == 0
 
 params = json.loads((ROOT / "docs/model_params.json").read_text(encoding="utf-8"))
@@ -44,6 +50,7 @@ tree = params["tree"]
 node_count = len(tree["children_left"])
 assert all(len(tree[k]) == node_count for k in ("children_right", "feature", "threshold", "leaf_class"))
 assert node_count > 0
+assert set(tree["leaf_class"]).issubset(set(LABELS))
 
 alert = json.loads((ROOT / "docs/tomorrow_alert.json").read_text(encoding="utf-8"))
 assert {"forecast_for", "based_on_day", "predicted_pm25", "category", "advice"}.issubset(alert)
