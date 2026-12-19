@@ -95,7 +95,7 @@ row = {
 x = scaler.transform(pd.DataFrame([row])[FEATURES])
 
 # ---------- 5. Predict ----------
-pm_pred = float(reg.predict(x)[0])
+pm_pred = max(0.0, float(reg.predict(x)[0]))
 cat = category(pm_pred)                  # category follows the PM2.5 value
 dt_cat = str(clf.predict(x)[0])          # Decision Tree's own category, shown for comparison
 forecast_for = base + pd.Timedelta(days=1)
