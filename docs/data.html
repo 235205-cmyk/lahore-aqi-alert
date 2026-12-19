@@ -8,7 +8,7 @@
     <span class="font-label-sm text-label-sm uppercase tracking-widest text-secondary">01 / Dataset Overview</span>
     <h2 class="font-headline-lg text-headline-lg text-on-surface">Dataset Overview</h2>
     <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">
-      About two years of hourly air pollution and weather records for Lahore, Pakistan. After cleaning, the data was converted to 727 daily rows and used to train the prediction models.
+      About two years of hourly air pollution and weather records for Lahore, Pakistan. The fixed study/evaluation window contains 727 daily rows. The daily forecasting model is retrained on the latest complete dataset, which currently contains 774 daily rows.
     </p>
   </div>
   <div class="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col gap-space-sm bg-surface-container-low rounded-xl p-space-md shadow-sm">
@@ -154,7 +154,7 @@
     <ul class="font-body-sm text-body-sm text-on-surface-variant list-disc pl-5 space-y-1">
       <li>Negative pollution values were set to missing.</li>
       <li>Short gaps (up to 3 hours) were filled by interpolation.</li>
-      <li>Hourly data was averaged to daily values (727 rows after cleaning).</li>
+      <li>Hourly data was averaged to daily values. The fixed study window contains 727 rows; the latest operational training dataset contains 774 rows.</li>
     </ul>
   </div>
 </section>
