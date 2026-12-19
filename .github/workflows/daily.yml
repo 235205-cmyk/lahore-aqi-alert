@@ -27,6 +27,9 @@ jobs:
       - name: Clean data and build daily features
         run: python 02_clean_data.py
 
+      - name: Run K-Means pollution clustering
+        run: python 07_kmeans_clustering.py
+
       - name: Forecast tomorrow, update history and website files
         run: python 06_predict_tomorrow.py
 
