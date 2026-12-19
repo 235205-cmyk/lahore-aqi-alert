@@ -218,7 +218,7 @@
             <span class="px-3 py-1 rounded-full bg-tertiary text-on-tertiary">Hazardous: 7%</span>
           </div>
         </div>
-        <p class="text-sm text-on-tertiary-fixed-variant max-w-3xl">Each day is placed in an AQI band using its daily PM2.5 average: Good up to 9.0, Moderate 9.1 to 35.4, Unhealthy 35.5 to 150.4, and Hazardous above 150.4 µg/m³. Most days in this dataset are Unhealthy, and no day was Good.</p>
+        <p class="text-sm text-on-tertiary-fixed-variant max-w-3xl">These are simplified project categories based on daily PM2.5, not the complete official AQI scale. In the 727-day study window, 0 days were at or below 9.0 µg/m³ (Good), 111 were Moderate (15.3%), 563 were Unhealthy (77.4%), and 53 were Hazardous (7.3%). The lowest observed daily PM2.5 was 12.25 µg/m³, so the dataset contains no Good examples. Because the classifier is trained on these observed labels, it cannot learn to predict Good until real Good-category observations are collected.</p>
         <div class="flex flex-col gap-4 bg-surface rounded-lg p-4 shadow-sm">
           <div class="w-full h-8 rounded-lg overflow-hidden flex shadow-sm">
             <div class="bg-surface-container h-full" style="width: 0%"></div>
