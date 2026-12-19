@@ -28,6 +28,8 @@ summary = summary.round({"mean_pm25": 2, "mean_pm10": 2, "mean_no2": 2, "percent
 silhouette = silhouette_score(X, work["cluster_id"])
 work.to_csv("data/kmeans_clusters.csv", index=False)
 summary.to_csv("data/kmeans_summary.csv", index=False)
+work.to_csv("docs/assets/kmeans_clusters.csv", index=False)
+summary.to_csv("docs/assets/kmeans_summary.csv", index=False)
 plt.figure(figsize=(9, 6))
 for label in ["Low pollution", "Moderate pollution", "High pollution"]:
     subset = work[work["pollution_group"] == label]
