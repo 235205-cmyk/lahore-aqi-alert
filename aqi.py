@@ -19,8 +19,12 @@ ADVICE = {
     "Hazardous": "Health emergency conditions: everyone should avoid outdoor exertion and follow local health guidance.",
 }
 def category(pm25):
-    """Return the project PM2.5 category using current EPA concentration bands."""
-    value = float(pm25)
+    """Return the project PM2.5 category using current EPA concentration bands.
+
+    EPA concentration inputs are truncated (not rounded) to one decimal place.
+    """
+    import math
+    value = math.floor(max(0.0, float(pm25)) * 10) / 10
     for upper, label in zip(UPPER_BOUNDS, LABELS):
         if value <= upper:
             return label
