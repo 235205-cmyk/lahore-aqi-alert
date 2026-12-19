@@ -1,0 +1,13 @@
+made_on,forecast_for,predicted_pm25,category,dt_category,actual_pm25,actual_category,abs_error
+2026-12-06,2026-12-07,70.0,Unhealthy,Legacy 4-class model,66.9,Unhealthy,3.1
+2026-12-08,2026-12-09,91.3,Unhealthy,Legacy 4-class model,69.6,Unhealthy,21.7
+2026-12-09,2026-12-10,81.7,Unhealthy,Legacy 4-class model,49.6,Unhealthy for Sensitive Groups,32.1
+2026-12-10,2026-12-11,59.4,Unhealthy,Legacy 4-class model,61.3,Unhealthy,1.9
+2026-12-11,2026-12-12,72.0,Unhealthy,Legacy 4-class model,94.7,Unhealthy,22.7
+2026-12-12,2026-12-13,109.4,Unhealthy,Legacy 4-class model,55.9,Unhealthy,53.5
+2026-12-13,2026-12-14,56.5,Unhealthy,Legacy 4-class model,65.1,Unhealthy,8.6
+2026-12-14,2026-12-15,80.4,Unhealthy,Legacy 4-class model,93.1,Unhealthy,12.7
+2026-12-16,2026-12-17,129.8,Very Unhealthy,Legacy 4-class model,92.2,Unhealthy,37.6
+2026-12-17,2026-12-18,76.8,Unhealthy,Legacy 4-class model,73.4,Unhealthy,3.4
+2026-12-18,2026-12-19,91.6,Unhealthy,Legacy 4-class model,,,
+2026-12-19,2026-12-20,136.2,Very Unhealthy,Very Unhealthy,,,

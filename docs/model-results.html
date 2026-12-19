@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Model Results | Lahore Air Quality Prediction System</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: { extend: {
+    colors: {
+      primary: "#570013", "primary-container": "#800020", "on-primary": "#ffffff",
+      secondary: "#755b00", "secondary-container": "#fed255",
+      surface: "#fff8f7", "surface-low": "#fff0f0", "surface-container": "#ffe9e9",
+      "tertiary-fixed": "#ece2cb", "on-surface": "#3d0411", "on-surface-variant": "#584141",
+      outline: "#e0bfbf"
+    },
+    fontFamily: { serif: ["Playfair Display", "serif"], sans: ["Inter", "sans-serif"] }
+  }}
+};
+</script>
+</head>
+<body class="bg-surface font-sans text-on-surface">
+
+<header class="sticky top-0 z-50 bg-primary-container shadow">
+  <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+    <a href="index.html" class="font-serif text-lg text-on-primary">Lahore Air Quality Prediction System</a>
+    <nav class="hidden md:flex gap-6 text-sm text-on-primary">
+      <a href="index.html" class="hover:text-secondary-container">Home</a>
+      <a href="data.html" class="hover:text-secondary-container">Data</a>
+      <a href="analysis.html" class="hover:text-secondary-container">Analysis</a>
+      <a href="model-results.html" class="text-secondary-container border-b-2 border-secondary-container pb-1">Model Results</a>
+      <a href="about.html" class="hover:text-secondary-container">About</a><a href="predict.html" class="hover:text-secondary-container">Predict</a><a href="history.html" class="hover:text-secondary-container">History</a>
+    </nav>
+  </div>
+</header>
+
+<main class="max-w-6xl mx-auto px-6 py-12 space-y-14">
+  <section>
+    <p class="text-xs uppercase tracking-widest text-secondary">04 / Model Results</p>
+    <h1 class="font-serif text-4xl text-primary-container mt-2">How well do the models predict?</h1>
+    <p class="text-on-surface-variant mt-3">Two baselines, a majority-class baseline, and three permitted models were compared on two fixed test periods: a summer test (146 days, from the fixed study window ending 30 October 2026) and a winter test (120 days, November 2025 to February 2026, when smog peaks). Later daily data updates do not shift the reported summer test window. For PM2.5, the models are Linear Regression, Random Forest and KNN. For the PM2.5 health category, they are Logistic Regression, Decision Tree and KNN. Linear Regression (PM2.5) and Decision Tree (category) are the models used in the daily forecast.</p>
+  </section>
+
+  <section class="space-y-5">
+    <h2 class="font-serif text-2xl text-primary-container">Regression: next-day PM2.5</h2>
+    <div class="grid md:grid-cols-2 gap-8">
+      <div>
+        <h3 class="font-semibold mb-3">Summer test (146 days)</h3>
+        <table class="w-full text-sm"><thead><tr><th class="text-left py-2">Model</th><th class="text-left py-2">RMSE</th><th class="text-left py-2">MAE</th><th class="text-left py-2">R²</th></tr></thead><tbody><tr class="border-t"><td class="py-2">Baseline (today = tomorrow)</td><td class="py-2">17.40</td><td class="py-2">12.82</td><td class="py-2">0.122</td></tr><tr class="border-t"><td class="py-2">Linear Regression</td><td class="py-2">15.42</td><td class="py-2">11.83</td><td class="py-2">0.310</td></tr><tr class="border-t"><td class="py-2">Random Forest</td><td class="py-2">15.53</td><td class="py-2">11.69</td><td class="py-2">0.300</td></tr><tr class="border-t"><td class="py-2">KNN (k = 15)</td><td class="py-2">17.87</td><td class="py-2">13.59</td><td class="py-2">0.073</td></tr></tbody></table>
+      </div>
+      <div>
+        <h3 class="font-semibold mb-3">Winter test (120 days)</h3>
+        <table class="w-full text-sm"><thead><tr><th class="text-left py-2">Model</th><th class="text-left py-2">RMSE</th><th class="text-left py-2">MAE</th><th class="text-left py-2">R²</th></tr></thead><tbody><tr class="border-t"><td class="py-2">Baseline (today = tomorrow)</td><td class="py-2">26.53</td><td class="py-2">20.70</td><td class="py-2">0.686</td></tr><tr class="border-t"><td class="py-2">Linear Regression</td><td class="py-2">25.20</td><td class="py-2">19.93</td><td class="py-2">0.717</td></tr><tr class="border-t"><td class="py-2">KNN (k = 15)</td><td class="py-2">30.90</td><td class="py-2">23.68</td><td class="py-2">0.574</td></tr></tbody></table>
+        <p class="text-on-surface-variant mt-3">In winter the baseline is already strong, so the regression model improves only slightly. Winter forecasting is the harder problem. Random Forest was not run on the winter test.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="space-y-5" id="classification-results">
+    <h2 class="font-serif text-2xl text-primary-container">Classification: next-day PM2.5 health category</h2>
+    <p class="text-on-surface-variant">The classifier predicts one of six PM2.5 concentration categories using the current 2024 EPA breakpoints. The tables below load measured results generated by the training scripts. Good has no observed examples in this dataset, so its precision and recall cannot be evaluated.</p>
+    <p class="text-sm text-on-surface-variant">Interpretation: the same-category-as-today baseline has higher macro F1 than the Decision Tree in both test periods. The Decision Tree is the strongest of the three trained classifiers by macro F1, but it does not outperform the simple baseline overall. Very small class supports mean some per-class scores are unstable.</p>
+    <div id="classification-tables" class="space-y-8"><p class="text-sm text-on-surface-variant">Loading updated classification results…</p></div>
+  </section>
+
+  <section class="space-y-5">
+    <h2 class="font-serif text-2xl text-primary-container">Confusion matrices (summer test)</h2>
+    <div class="grid md:grid-cols-2 gap-6">
+      <figure class="bg-surface-low rounded-xl p-4 shadow-sm">
+        <img src="figures/05_cm_logistic_regression.png" alt="Confusion matrix, Logistic Regression" class="w-full rounded-lg"/>
+        <figcaption class="text-sm text-on-surface-variant mt-2">Logistic Regression</figcaption>
+      </figure>
+      <figure class="bg-surface-low rounded-xl p-4 shadow-sm">
+        <img src="figures/05_cm_decision_tree.png" alt="Confusion matrix, Decision Tree" class="w-full rounded-lg"/>
+        <figcaption class="text-sm text-on-surface-variant mt-2">Decision Tree</figcaption>
+      </figure>
+    </div>
+  </section>
+
+      <section class="bg-surface-low rounded-xl p-6 shadow-sm">
+    <h2 class="font-serif text-xl text-primary-container">Limitations</h2>
+    <ul class="list-disc pl-6 mt-3 space-y-2 text-on-surface-variant text-sm">
+      <li>Air quality values come from the Copernicus CAMS model, not from physical ground monitors.</li>
+      <li>The models use only weather and past pollution values. Traffic and industrial data are not included.</li>
+      <li>Winter results come from a single winter season, so they are preliminary.</li>
+      <li>The Good category has no observed days in this dataset, so the classifier cannot learn or evaluate that category.</li>
+      <li>Only wind speed is available and used. Wind direction is not part of the data.</li>
+      <li>The six categories use current 2024 EPA PM2.5 concentration breakpoints as a reference. This is not a full official AQI calculation, which requires additional pollutant sub-indices and regulatory data handling.</li>
+      <li>The Good class has no examples in the dataset. The rare Hazardous and Moderate classes have small test supports, so their metrics should be interpreted cautiously.</li>
+      <li>The "same category as today" baseline is strong. Any model must be compared against it, and in these tests the Decision Tree does not beat it on accuracy.</li>
+      <li>The models are retrained each day on the full history, so the results can change as more data arrive.</li>
+    </ul>
+  </section>
+
+  <section class="space-y-6">
+    <div>
+      <h2 class="font-serif text-2xl text-primary-container">Power BI dashboard</h2>
+      <p class="text-on-surface-variant mt-2 max-w-3xl">The same results are also available in Power BI Desktop. The charts below show the PM2.5 trend, monthly average and overall average. The classification tables above are generated from the latest six-category model outputs. Refresh the Power BI file to update its own model tables to the new six-category results.</p>
+    </div>
+    <div class="grid md:grid-cols-2 gap-6 items-start">
+      <figure class="bg-white rounded-xl p-4 shadow-sm">
+        <img src="assets/powerbi/line_chart.png" alt="Power BI line chart of daily PM2.5 in Lahore" class="w-full h-72 object-contain rounded-lg">
+        <figcaption class="text-sm text-on-surface-variant mt-3">Daily PM2.5 in Lahore (Power BI line chart).</figcaption>
+      </figure>
+      <figure class="bg-white rounded-xl p-4 shadow-sm">
+        <img src="assets/powerbi/monthly_chart.png" alt="Power BI column chart of average PM2.5 by month" class="w-full h-72 object-contain rounded-lg">
+        <figcaption class="text-sm text-on-surface-variant mt-3">Average PM2.5 by month (1 = January, 12 = December).</figcaption>
+      </figure>
+      <figure class="bg-white rounded-xl p-4 shadow-sm md:col-span-2">
+        <img src="assets/powerbi/card_average.png" alt="Power BI card showing overall average PM2.5 of 71.91" class="w-full max-w-md mx-auto h-40 object-contain rounded-lg">
+        <figcaption class="text-sm text-on-surface-variant mt-3 text-center">Overall average PM2.5 (71.91 µg/m³).</figcaption>
+      </figure>
+      
+      
+    </div>
+  </section>
+</main>
+
+<footer class="bg-surface-low border-t border-secondary/30 py-6 text-center text-sm text-on-surface-variant">
+  Air University, Aerospace and Aviation Campus, Kamra | BSCS-VII | Data Science Semester Project
+</footer>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const header = document.querySelector("header");
+  const nav = header && header.querySelector("nav");
+  if (!header || !nav) return;
+  const row = nav.parentElement;
+  row.style.position = "relative";
+  let toggle = header.querySelector("[data-mobile-menu-toggle]") || header.querySelector('button[aria-label="Open menu"]');
+  if (!toggle) {
+    toggle = document.createElement("button");
+    toggle.type = "button";
+    toggle.className = "md:hidden text-on-primary flex items-center justify-center";
+    toggle.innerHTML = '<span class="material-symbols-outlined">menu</span>';
+    nav.insertAdjacentElement("afterend", toggle);
+  }
+  toggle.dataset.mobileMenuToggle = "true";
+  toggle.setAttribute("aria-label", "Open menu");
+  toggle.setAttribute("aria-expanded", "false");
+  const style = document.createElement("style");
+  style.textContent = "@media (max-width: 767px) { header nav.mobile-menu-open { display:flex !important; position:absolute; top:4rem; left:0; right:0; z-index:100; flex-direction:column; align-items:stretch; gap:1rem; padding:1rem 1.5rem; background:#800020; box-shadow:0 8px 18px rgba(0,0,0,.18); } header nav.mobile-menu-open a { display:block; padding:.25rem 0; } }";
+  document.head.appendChild(style);
+  function closeMenu() {
+    nav.classList.remove("mobile-menu-open");
+    toggle.setAttribute("aria-expanded", "false");
+    toggle.setAttribute("aria-label", "Open menu");
+    const icon = toggle.querySelector(".material-symbols-outlined");
+    if (icon) icon.textContent = "menu";
+  }
+  toggle.addEventListener("click", function () {
+    const open = nav.classList.toggle("mobile-menu-open");
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    const icon = toggle.querySelector(".material-symbols-outlined");
+    if (icon) icon.textContent = open ? "close" : "menu";
+  });
+  nav.addEventListener("click", function (event) {
+    if (event.target.closest("a")) closeMenu();
+  });
+  window.addEventListener("resize", function () {
+    if (window.innerWidth >= 768) closeMenu();
+  });
+});
+</script>
+
+<script>
+(async function () {
+  const host = document.getElementById("classification-tables");
+  if (!host) return;
+  function parseCSV(text) { return text.trim().split(/\r?\n/).slice(1).map(line => line.split(",")); }
+  function table(headers, rows) {
+    return '<div class="overflow-x-auto"><table class="w-full text-sm"><thead><tr>' +
+      headers.map(h => '<th class="text-left py-2 pr-3">' + h + '</th>').join('') +
+      '</tr></thead><tbody>' + rows.map(row => '<tr class="border-t">' +
+      row.map(v => '<td class="py-2 pr-3">' + v + '</td>').join('') +
+      '</tr>').join('') + '</tbody></table></div>';
+  }
+  try {
+    const [summerSummary, combined, summerClasses, winterClasses] = await Promise.all([
+      fetch("model_results_summer.csv", {cache:"no-store"}).then(r=>{if(!r.ok)throw Error();return r.text();}),
+      fetch("model_results_powerbi.csv", {cache:"no-store"}).then(r=>{if(!r.ok)throw Error();return r.text();}),
+      fetch("classification_per_class_summer.csv", {cache:"no-store"}).then(r=>{if(!r.ok)throw Error();return r.text();}),
+      fetch("classification_per_class_winter.csv", {cache:"no-store"}).then(r=>{if(!r.ok)throw Error();return r.text();})
+    ]);
+    const summaryS = parseCSV(summerSummary).filter(r=>r[1]==="Classification");
+    const summaryW = parseCSV(combined).filter(r=>r[0]==="Winter" && r[1]==="Classification");
+    const classS = parseCSV(summerClasses), classW = parseCSV(winterClasses);
+    function summaryRows(rows) {
+      const models = [...new Set(rows.map(r=>r[2]))];
+      return models.map(name => {
+        const get = metric => { const r=rows.find(x=>x[2]===name&&x[3]===metric); return r?r[4]:"–"; };
+        return [name,get("Accuracy"),get("Macro F1")];
+      });
+    }
+    function classRows(rows) { return rows.map(r=>[r[0],r[1],r[2],r[3],r[4],r[5]]); }
+    host.innerHTML = '<div class="grid lg:grid-cols-2 gap-8">' +
+      '<div><h3 class="font-semibold mb-3">Summer test — model comparison</h3>' +
+      table(["Model","Accuracy","Macro F1"],summaryRows(summaryS)) +
+      '<h4 class="font-semibold mt-5 mb-2">Summer — per-class performance</h4>' +
+      table(["Model","Category","Support","Precision","Recall","F1"],classRows(classS))+'</div>' +
+      '<div><h3 class="font-semibold mb-3">Winter test — model comparison</h3>' +
+      table(["Model","Accuracy","Macro F1"],summaryRows(summaryW)) +
+      '<h4 class="font-semibold mt-5 mb-2">Winter — per-class performance</h4>' +
+      table(["Model","Category","Support","Precision","Recall","F1"],classRows(classW))+'</div></div>';
+  } catch (e) {
+    host.innerHTML = '<p class="text-sm text-red-700">Updated classification results are not available yet. Wait for the model workflow to finish, then refresh this page.</p>';
+  }
+})();
+</script>
+</body>
+</html>

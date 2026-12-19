@@ -1,0 +1,31 @@
+model,class,support,precision,recall,f1
+Majority-class baseline,Good,0,0.0,0.0,0.0
+Majority-class baseline,Moderate,7,0.0,0.0,0.0
+Majority-class baseline,Unhealthy for Sensitive Groups,53,0.0,0.0,0.0
+Majority-class baseline,Unhealthy,85,0.582,1.0,0.736
+Majority-class baseline,Very Unhealthy,1,0.0,0.0,0.0
+Majority-class baseline,Hazardous,0,0.0,0.0,0.0
+Same category as today,Good,0,0.0,0.0,0.0
+Same category as today,Moderate,7,0.571,0.571,0.571
+Same category as today,Unhealthy for Sensitive Groups,53,0.611,0.623,0.617
+Same category as today,Unhealthy,85,0.774,0.765,0.769
+Same category as today,Very Unhealthy,1,0.0,0.0,0.0
+Same category as today,Hazardous,0,0.0,0.0,0.0
+Logistic Regression,Good,0,0.0,0.0,0.0
+Logistic Regression,Moderate,7,0.308,0.571,0.4
+Logistic Regression,Unhealthy for Sensitive Groups,53,0.437,0.717,0.543
+Logistic Regression,Unhealthy,85,0.844,0.447,0.585
+Logistic Regression,Very Unhealthy,1,0.0,0.0,0.0
+Logistic Regression,Hazardous,0,0.0,0.0,0.0
+Decision Tree,Good,0,0.0,0.0,0.0
+Decision Tree,Moderate,7,0.5,0.286,0.364
+Decision Tree,Unhealthy for Sensitive Groups,53,0.517,0.868,0.648
+Decision Tree,Unhealthy,85,0.895,0.4,0.553
+Decision Tree,Very Unhealthy,1,0.0,0.0,0.0
+Decision Tree,Hazardous,0,0.0,0.0,0.0
+KNN (k=15),Good,0,0.0,0.0,0.0
+KNN (k=15),Moderate,7,0.286,0.286,0.286
+KNN (k=15),Unhealthy for Sensitive Groups,53,0.371,0.623,0.465
+KNN (k=15),Unhealthy,85,0.68,0.4,0.504
+KNN (k=15),Very Unhealthy,1,0.0,0.0,0.0
+KNN (k=15),Hazardous,0,0.0,0.0,0.0

@@ -1,0 +1,23 @@
+test_period,model_type,model,metric,value
+Summer,Regression,Baseline (today = tomorrow),RMSE,17.396
+Summer,Regression,Baseline (today = tomorrow),MAE,12.822
+Summer,Regression,Baseline (today = tomorrow),R2,0.122
+Summer,Regression,Linear Regression,RMSE,15.42
+Summer,Regression,Linear Regression,MAE,11.832
+Summer,Regression,Linear Regression,R2,0.31
+Summer,Regression,Random Forest,RMSE,15.669
+Summer,Regression,Random Forest,MAE,11.776
+Summer,Regression,Random Forest,R2,0.287
+Summer,Regression,KNN (k=15),RMSE,17.878
+Summer,Regression,KNN (k=15),MAE,13.599
+Summer,Regression,KNN (k=15),R2,0.072
+Summer,Classification,Majority-class baseline,Accuracy,0.582
+Summer,Classification,Majority-class baseline,Macro F1,0.184
+Summer,Classification,Same category as today,Accuracy,0.699
+Summer,Classification,Same category as today,Macro F1,0.489
+Summer,Classification,Logistic Regression,Accuracy,0.548
+Summer,Classification,Logistic Regression,Macro F1,0.382
+Summer,Classification,Decision Tree,Accuracy,0.562
+Summer,Classification,Decision Tree,Macro F1,0.391
+Summer,Classification,KNN (k=15),Accuracy,0.473
+Summer,Classification,KNN (k=15),Macro F1,0.314

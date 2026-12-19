@@ -1,0 +1,48 @@
+ 
+Run at Thu 11/26/2026  8:33:42.50 
+{
+  "forecast_for": "2026-11-27",
+  "based_on_day": "2026-11-26",
+  "predicted_pm25": 144.8,
+  "category": "Hazardous",
+  "advice": "Stay indoors. Keep windows closed and avoid all outdoor activity."
+}
+{
+  "forecast_for": "2026-11-27",
+  "based_on_day": "2026-11-26",
+  "predicted_pm25": 144.8,
+  "category": "Hazardous",
+  "advice": "Stay indoors. Keep windows closed and avoid all outdoor activity."
+}
+ 
+Run at Thu 11/26/2026  9:09:43.03 
+{
+  "forecast_for": "2026-11-27",
+  "based_on_day": "2026-11-26",
+  "predicted_pm25": 144.8,
+  "category": "Hazardous",
+  "advice": "Stay indoors. Keep windows closed and avoid all outdoor activity."
+}
+{
+  "forecast_for": "2026-11-27",
+  "based_on_day": "2026-11-26",
+  "predicted_pm25": 144.8,
+  "category": "Hazardous",
+  "advice": "Stay indoors. Keep windows closed and avoid all outdoor activity."
+}
+ 
+Run at Thu 11/26/2026  9:13:53.36 
+{
+  "forecast_for": "2026-11-27",
+  "based_on_day": "2026-11-26",
+  "predicted_pm25": 144.8,
+  "category": "Hazardous",
+  "advice": "Stay indoors. Keep windows closed and avoid all outdoor activity."
+}
+{
+  "forecast_for": "2026-11-27",
+  "based_on_day": "2026-11-26",
+  "predicted_pm25": 144.8,
+  "category": "Hazardous",
+  "advice": "Stay indoors. Keep windows closed and avoid all outdoor activity."
+}
