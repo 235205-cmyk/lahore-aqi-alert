@@ -1,0 +1,4 @@
+pollution_group,days,mean_pm25,mean_pm10,mean_no2,percentage
+Low pollution,545,51.63,72.04,34.18,70.3
+Moderate pollution,44,83.12,259.41,21.03,5.7
+High pollution,186,140.02,148.42,67.78,24.0
