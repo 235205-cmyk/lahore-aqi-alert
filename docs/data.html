@@ -178,4 +178,49 @@
     });
   })();
 </script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const header = document.querySelector("header");
+  const nav = header && header.querySelector("nav");
+  if (!header || !nav) return;
+  const row = nav.parentElement;
+  row.style.position = "relative";
+  let toggle = header.querySelector("[data-mobile-menu-toggle]");
+  if (!toggle) {
+    toggle = document.createElement("button");
+    toggle.type = "button";
+    toggle.className = "md:hidden text-on-primary flex items-center justify-center";
+    toggle.innerHTML = '<span class="material-symbols-outlined">menu</span>';
+    nav.insertAdjacentElement("afterend", toggle);
+  }
+  toggle.dataset.mobileMenuToggle = "true";
+  toggle.setAttribute("aria-label", "Open menu");
+  toggle.setAttribute("aria-expanded", "false");
+  const style = document.createElement("style");
+  style.textContent = "@media (max-width: 767px) { header nav.mobile-menu-open { display:flex !important; position:absolute; top:4rem; left:0; right:0; z-index:100; flex-direction:column; align-items:stretch; gap:1rem; padding:1rem 1.5rem; background:#800020; box-shadow:0 8px 18px rgba(0,0,0,.18); } header nav.mobile-menu-open a { display:block; padding:.25rem 0; } }";
+  document.head.appendChild(style);
+  function closeMenu() {
+    nav.classList.remove("mobile-menu-open");
+    toggle.setAttribute("aria-expanded", "false");
+    toggle.setAttribute("aria-label", "Open menu");
+    const icon = toggle.querySelector(".material-symbols-outlined");
+    if (icon) icon.textContent = "menu";
+  }
+  toggle.addEventListener("click", function () {
+    const open = nav.classList.toggle("mobile-menu-open");
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    const icon = toggle.querySelector(".material-symbols-outlined");
+    if (icon) icon.textContent = open ? "close" : "menu";
+  });
+  nav.addEventListener("click", function (event) {
+    if (event.target.closest("a")) closeMenu();
+  });
+  window.addEventListener("resize", function () {
+    if (window.innerWidth >= 768) closeMenu();
+  });
+});
+</script>
+
 </body></html>
