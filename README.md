@@ -88,6 +88,10 @@ Open the **Predict** page and click **Fill an example**. The page fills in sampl
 
 It can also be started by hand from the **Actions** tab (**Run workflow**). The computer does not need to be on.
 
+## Automated validation
+
+The `Project validation` GitHub Actions workflow checks Python syntax, rebuilds the cleaned dataset, runs exploratory analysis, trains and evaluates the summer and winter models, and validates the generated project data and model files. It runs on pull requests targeting `main` and pushes to `main` or `fix/**` branches.
+
 ## Deploy with GitHub Pages
 
 1. Create a public repository, for example `lahore-aqi-alert`.
