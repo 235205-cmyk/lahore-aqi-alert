@@ -90,7 +90,7 @@ It can also be started by hand from the **Actions** tab (**Run workflow**). The 
 
 ## Automated validation
 
-The `Project validation` GitHub Actions workflow checks Python syntax, rebuilds the cleaned dataset, runs exploratory analysis, trains and evaluates the summer and winter models, and validates the generated project data and model files. It runs on pull requests targeting `main` and pushes to `main` or `fix/**` branches.
+The `Project validation` GitHub Actions workflow checks Python syntax, rebuilds the cleaned dataset, runs exploratory analysis, trains and evaluates the summer and winter models, and validates the generated project data and model files. It runs on pull requests targeting `main` and pushes to `main`.
 
 ## Deploy with GitHub Pages
 
