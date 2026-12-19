@@ -4,7 +4,7 @@
   "forecast_for": "2026-12-07",
   "predicted_pm25": 70.0,
   "category": "Unhealthy",
-  "dt_category": "Unhealthy",
+  "dt_category": "Legacy 4-class model",
   "actual_pm25": 66.9,
   "actual_category": "Unhealthy",
   "abs_error": 3.1
@@ -14,7 +14,7 @@
   "forecast_for": "2026-12-09",
   "predicted_pm25": 91.3,
   "category": "Unhealthy",
-  "dt_category": "Unhealthy",
+  "dt_category": "Legacy 4-class model",
   "actual_pm25": 69.6,
   "actual_category": "Unhealthy",
   "abs_error": 21.7
@@ -24,9 +24,9 @@
   "forecast_for": "2026-12-10",
   "predicted_pm25": 81.7,
   "category": "Unhealthy",
-  "dt_category": "Unhealthy",
+  "dt_category": "Legacy 4-class model",
   "actual_pm25": 49.6,
-  "actual_category": "Unhealthy",
+  "actual_category": "Unhealthy for Sensitive Groups",
   "abs_error": 32.1
  },
  {
@@ -34,7 +34,7 @@
   "forecast_for": "2026-12-11",
   "predicted_pm25": 59.4,
   "category": "Unhealthy",
-  "dt_category": "Unhealthy",
+  "dt_category": "Legacy 4-class model",
   "actual_pm25": 61.3,
   "actual_category": "Unhealthy",
   "abs_error": 1.9
@@ -44,7 +44,7 @@
   "forecast_for": "2026-12-12",
   "predicted_pm25": 72.0,
   "category": "Unhealthy",
-  "dt_category": "Unhealthy",
+  "dt_category": "Legacy 4-class model",
   "actual_pm25": 94.7,
   "actual_category": "Unhealthy",
   "abs_error": 22.7
@@ -54,7 +54,7 @@
   "forecast_for": "2026-12-13",
   "predicted_pm25": 109.4,
   "category": "Unhealthy",
-  "dt_category": "Unhealthy",
+  "dt_category": "Legacy 4-class model",
   "actual_pm25": 55.9,
   "actual_category": "Unhealthy",
   "abs_error": 53.5
@@ -64,7 +64,7 @@
   "forecast_for": "2026-12-14",
   "predicted_pm25": 56.5,
   "category": "Unhealthy",
-  "dt_category": "Unhealthy",
+  "dt_category": "Legacy 4-class model",
   "actual_pm25": 65.1,
   "actual_category": "Unhealthy",
   "abs_error": 8.6
@@ -74,7 +74,7 @@
   "forecast_for": "2026-12-15",
   "predicted_pm25": 80.4,
   "category": "Unhealthy",
-  "dt_category": "Unhealthy",
+  "dt_category": "Legacy 4-class model",
   "actual_pm25": 93.1,
   "actual_category": "Unhealthy",
   "abs_error": 12.7
@@ -83,8 +83,8 @@
   "made_on": "2026-12-16",
   "forecast_for": "2026-12-17",
   "predicted_pm25": 129.8,
-  "category": "Unhealthy",
-  "dt_category": "Hazardous",
+  "category": "Very Unhealthy",
+  "dt_category": "Legacy 4-class model",
   "actual_pm25": 92.2,
   "actual_category": "Unhealthy",
   "abs_error": 37.6
@@ -94,17 +94,27 @@
   "forecast_for": "2026-12-18",
   "predicted_pm25": 76.8,
   "category": "Unhealthy",
-  "dt_category": "Unhealthy",
-  "actual_pm25": null,
-  "actual_category": null,
-  "abs_error": null
+  "dt_category": "Legacy 4-class model",
+  "actual_pm25": 73.4,
+  "actual_category": "Unhealthy",
+  "abs_error": 3.4
  },
  {
   "made_on": "2026-12-18",
   "forecast_for": "2026-12-19",
   "predicted_pm25": 91.6,
   "category": "Unhealthy",
-  "dt_category": "Unhealthy",
+  "dt_category": "Legacy 4-class model",
+  "actual_pm25": null,
+  "actual_category": null,
+  "abs_error": null
+ },
+ {
+  "made_on": "2026-12-19",
+  "forecast_for": "2026-12-20",
+  "predicted_pm25": 136.2,
+  "category": "Very Unhealthy",
+  "dt_category": "Very Unhealthy",
   "actual_pm25": null,
   "actual_category": null,
   "abs_error": null
