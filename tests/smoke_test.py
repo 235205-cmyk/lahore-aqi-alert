@@ -48,6 +48,7 @@ assert node_count > 0
 alert = json.loads((ROOT / "docs/tomorrow_alert.json").read_text(encoding="utf-8"))
 assert {"forecast_for", "based_on_day", "predicted_pm25", "category", "advice"}.issubset(alert)
 assert math.isfinite(float(alert["predicted_pm25"]))
+assert float(alert["predicted_pm25"]) >= 0
 assert alert["category"] == category(float(alert["predicted_pm25"]))
 
 history = json.loads((ROOT / "docs/forecast_history.json").read_text(encoding="utf-8"))
