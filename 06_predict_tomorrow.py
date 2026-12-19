@@ -125,6 +125,17 @@ for i in log.index[log["actual_pm25"].isna()]:
         log.at[i, "actual_category"] = category(actual)
         log.at[i, "abs_error"] = round(abs(float(log.at[i, "predicted_pm25"]) - actual), 1)
 
+# Re-label saved numeric forecasts using the new six-category rules.
+# Historical Decision Tree labels came from the previous four-class model
+# and are explicitly marked as legacy rather than presented as comparable.
+for i in log.index:
+    if pd.notna(log.at[i, "predicted_pm25"]):
+        log.at[i, "category"] = category(float(log.at[i, "predicted_pm25"]))
+    if pd.notna(log.at[i, "actual_pm25"]):
+        log.at[i, "actual_category"] = category(float(log.at[i, "actual_pm25"]))
+    if log.at[i, "dt_category"] in {"Good", "Moderate", "Unhealthy", "Hazardous"}:
+        log.at[i, "dt_category"] = "Legacy 4-class model"
+
 # Today's forecast replaces any earlier forecast for the same day
 new_row = {"made_on": str(today.date()), "forecast_for": alert["forecast_for"],
            "predicted_pm25": alert["predicted_pm25"], "category": cat, "dt_category": dt_cat,
