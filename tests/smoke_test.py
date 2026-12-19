@@ -36,7 +36,7 @@ assert daily["date"].is_monotonic_increasing
 assert not daily[list(required)].isna().any().any()
 assert (daily[["pm2_5", "pm10", "no2"]] >= 0).all().all()
 assert set(daily["category"]).issubset({"Good", "Moderate", "Unhealthy for Sensitive Groups", "Unhealthy", "Very Unhealthy", "Hazardous"})
-assert set(daily["target_next_category"]).issubset({"Good", "Moderate", "Unhealthy", "Hazardous"})
+assert set(daily["target_next_category"]).issubset(set(LABELS))
 assert daily["date"].duplicated().sum() == 0
 
 params = json.loads((ROOT / "docs/model_params.json").read_text(encoding="utf-8"))
