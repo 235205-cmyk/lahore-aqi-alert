@@ -184,18 +184,29 @@
   fetch('tomorrow_alert.json', { cache: 'no-store' })
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(function (a) {
-      var c = COLORS[a.category] || COLORS.Moderate;
+      if (!a || !Number.isFinite(Number(a.predicted_pm25)) ||
+          !COLORS[a.category] || !a.forecast_for || !a.based_on_day || !a.advice) {
+        throw new Error('Invalid forecast data');
+      }
+      var c = COLORS[a.category];
       var badge = document.getElementById('cat-badge');
       badge.style.background = c[0];
       badge.style.color = c[1];
       document.getElementById('cat-text').textContent = a.category.toUpperCase();
-      document.getElementById('pm-value').textContent = Math.round(a.predicted_pm25);
+      document.getElementById('pm-value').textContent = Number(a.predicted_pm25).toFixed(1);
       document.getElementById('advice').textContent = a.advice;
       document.getElementById('fc-date').textContent = a.forecast_for;
       document.getElementById('based-day').textContent = a.based_on_day;
     })
     .catch(function () {
-      document.getElementById('advice').textContent = 'Forecast file not found. Open this site with Live Server (port 5500) after running 06_predict_tomorrow.py.';
+      var badge = document.getElementById('cat-badge');
+      badge.style.background = '#e5e7eb';
+      badge.style.color = '#374151';
+      document.getElementById('cat-text').textContent = 'UNAVAILABLE';
+      document.getElementById('pm-value').textContent = '--';
+      document.getElementById('fc-date').textContent = '--';
+      document.getElementById('based-day').textContent = '--';
+      document.getElementById('advice').textContent = 'The latest forecast could not be loaded. Please try again later.';
     });
 })();
 </script></div></main><footer class="w-full bg-surface-container-low border-t border-secondary/30 py-space-lg"><div class="max-w-7xl mx-auto px-margin text-center font-body-sm text-body-sm text-on-surface-variant">Air University, Aerospace and Aviation Campus, Kamra | BSCS-VII | Data Science Semester Project.</div></footer>
