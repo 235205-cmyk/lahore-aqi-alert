@@ -5,7 +5,7 @@ Instructor: Mustajab Hussain.
 
 **Team (registration numbers):** Maiza Fatima (235205), Aatiqa Qadeer (235125), Tayyaba Shaheen (235161).
 
-The system downloads two years of hourly air quality and weather data for Lahore, cleans it, trains prediction models, and publishes a next-day PM2.5 forecast and AQI category on a website. The forecast runs every day automatically (GitHub Actions). A browser page lets users enter their own values and get a prediction, and a history page compares past forecasts with what actually happened.
+The system downloads two years of hourly air quality and weather data for Lahore, cleans it, trains prediction models, groups historical days with K-Means, and publishes a next-day PM2.5 forecast and AQI category on a website. The forecast runs every day automatically (GitHub Actions). A browser page lets users enter their own values and get a prediction, and a history page compares past forecasts with what actually happened.
 
 ## Links
 
@@ -26,6 +26,7 @@ Only algorithms from the course's permitted list are used for the predictive mod
 |---|---|---|
 | Next-day PM2.5 (regression) | Linear Regression (final model), Random Forest, KNN | "Tomorrow = today" |
 | Next-day AQI category (classification) | Decision Tree (final model), Logistic Regression, KNN | Majority class, "same category as today" |
+| Exploratory pollution grouping (unsupervised) | K-Means (3 clusters) | Not a next-day prediction model |
 
 Preprocessing: linear interpolation for short gaps (up to 3 hours), daily averages, lag and rolling features, standard scaling fitted on training data only, and a time-based 80/20 split (no shuffling, so no future data leaks into training). The summer evaluation uses the fixed two-year window ending 31 October 2026. Since each row predicts the following day, feature rows end on 30 October and the held-out test remains 146 days; later daily updates do not silently change the reported summer test. Evaluation: RMSE, MAE, R², accuracy, precision, recall, F1 and confusion matrices.
 
@@ -41,6 +42,7 @@ Lahore_AQI_Project/
 ├── 04_models.py                  Summer test (80/20 split): regression and classification
 ├── 05_winter_test.py             Winter test (Nov 2025 to Feb 2026) and Power BI results file
 ├── 06_predict_tomorrow.py        Daily forecast, forecast history, website files
+├── 07_kmeans_clustering.py       Groups days into three pollution regimes
 ├── run_daily.bat                 Local daily run on Windows (optional)
 ├── requirements.txt              Python packages
 ├── data/                         Downloaded and cleaned data, results, forecast history
@@ -68,6 +70,7 @@ python 02_clean_data.py
 python 03_eda.py
 python 04_models.py
 python 05_winter_test.py
+python 07_kmeans_clustering.py
 python 06_predict_tomorrow.py
 ```
 
@@ -82,9 +85,10 @@ Open the **Predict** page and click **Fill an example**. The page fills in sampl
 `.github/workflows/daily.yml` runs every day at 08:00 Pakistan time (03:00 UTC). It:
 1. downloads the latest data (up to yesterday),
 2. rebuilds the cleaned dataset,
-3. retrains the models and writes tomorrow's forecast,
-4. fills in the actual PM2.5 for past forecasts and appends today's forecast to `data/forecast_history.csv`,
-5. commits the updated `data/` and `docs/` folders, so GitHub Pages publishes the new version.
+3. reruns K-Means clustering and refreshes the cluster CSV files and chart,
+4. retrains the prediction models and writes tomorrow's forecast,
+5. fills in the actual PM2.5 for past forecasts and appends today's forecast to `data/forecast_history.csv`,
+6. commits the updated `data/` and `docs/` folders, so GitHub Pages publishes the new version.
 
 It can also be started by hand from the **Actions** tab (**Run workflow**). The computer does not need to be on.
 
