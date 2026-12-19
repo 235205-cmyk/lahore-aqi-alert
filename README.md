@@ -5,7 +5,7 @@ Instructor: Mustajab Hussain.
 
 **Team (registration numbers):** Maiza Fatima (235205), Aatiqa Qadeer (235125), Tayyaba Shaheen (235161).
 
-The system downloads two years of hourly air quality and weather data for Lahore, cleans it, trains prediction models, and publishes a next-day PM2.5 forecast and AQI category on a website. The forecast runs every day automatically (GitHub Actions). A browser page lets users enter their own values and get a prediction, and a history page compares past forecasts with what actually happened.
+The system downloads two years of hourly air quality and weather data for Lahore, cleans it, trains prediction models, and publishes a next-day PM2.5 forecast and PM2.5 health category on a website. The forecast runs every day automatically (GitHub Actions). A browser page lets users enter their own values and get a prediction, and a history page compares past forecasts with what actually happened.
 
 ## Links
 
@@ -25,7 +25,7 @@ Only algorithms from the course's permitted list are used for the predictive mod
 | Task | Permitted models used | Benchmarks (not models) |
 |---|---|---|
 | Next-day PM2.5 (regression) | Linear Regression (final model), Random Forest, KNN | "Tomorrow = today" |
-| Next-day AQI category (classification) | Decision Tree (final model), Logistic Regression, KNN | Majority class, "same category as today" |
+| Next-day PM2.5 health category (classification) | Decision Tree (final model), Logistic Regression, KNN | Majority class, "same category as today" |
 
 Preprocessing: linear interpolation for short gaps (up to 3 hours), daily averages, lag and rolling features, standard scaling fitted on training data only, and a time-based 80/20 split (no shuffling, so no future data leaks into training). The summer evaluation uses the fixed two-year window ending 31 October 2026. Since each row predicts the following day, feature rows end on 30 October and the held-out test remains 146 days; later daily updates do not silently change the reported summer test. Evaluation: RMSE, MAE, R², accuracy, precision, recall, F1 and confusion matrices.
 
@@ -34,7 +34,7 @@ Preprocessing: linear interpolation for short gaps (up to 3 hours), daily averag
 ```
 Lahore_AQI_Project/
 ├── .github/workflows/daily.yml   Daily automatic update (GitHub Actions)
-├── aqi.py                        Shared AQI bands and advice (one rule for all scripts)
+├── aqi.py                        Shared 2024 EPA-reference PM2.5 bands and advice (one rule for all scripts)
 ├── 01_download_data.py           Downloads hourly air quality and weather data (Open-Meteo)
 ├── 02_clean_data.py              Cleans data, daily values, features and targets
 ├── 03_eda.py                     Exploratory analysis and charts
@@ -103,18 +103,22 @@ The `Project validation` GitHub Actions workflow checks Python syntax, rebuilds 
 
 Summer test (146 days): Linear Regression RMSE 15.42 µg/m³ (baseline 17.40, R² 0.31). Winter test (120 days): Linear Regression RMSE 25.20 (baseline 26.53, R² 0.72).
 
-Classification: the Decision Tree reaches accuracy 0.884 in the summer test and 0.833 in the winter test. The "same category as today" baseline is stronger on accuracy (0.959 and 0.850). In the winter test, the Decision Tree has higher Hazardous F1 than Logistic Regression (0.767 vs 0.593) and higher recall than the same-category baseline (0.88 vs 0.73). Logistic Regression has slightly higher Hazardous recall than the Decision Tree (0.92 vs 0.88), so the Decision Tree does not find more Hazardous days than every comparison model. Full tables are on the Model Results page.
+Classification results are regenerated for the six-category system by the training workflow. The Model Results page reads the generated CSV tables, so its displayed classification metrics stay aligned with the latest model run. The new six-category metrics should be used instead of the old four-category scores.
 
 ## Limitations
 
 - Air quality values are modelled (Copernicus CAMS), not measured at ground stations.
 - Only weather and past pollution values are used. Traffic and industrial emissions are not included.
 - Winter results come from one season. The Good class has no observations: the lowest daily PM2.5 in the current cleaned dataset is about 12.25 µg/m³, above the project's Good cutoff of 9.0. A classifier cannot learn a class absent from its training labels. Do not create synthetic Good days or raise the cutoff just to make the dashboard show green; collect real low-pollution observations first.
-- The category uses simplified daily PM2.5 bands, not the full official AQI.
+- The project uses current 2024 EPA PM2.5 concentration breakpoints as a reference for six daily PM2.5 categories. This is not a complete official AQI calculation because the project uses CAMS modelled daily averages and does not calculate all pollutant sub-indices. The Good class has no observations because the lowest daily PM2.5 is about 12.25 µg/m³; the model cannot learn Good until real observations at or below 9.0 µg/m³ are collected.
 
 ## Power BI
 
 `DS Semester Project.pbix` is the Power BI Desktop file. It reads `data/lahore_daily_clean.csv` and `data/model_results_powerbi.csv`. After the data changes, open the file and choose **Home > Refresh**.
+
+## PM2.5 category reference
+
+The six concentration bands follow the current US EPA PM2.5 AQI breakpoints (24-hour concentration reference): [EPA AQI Breakpoints](https://aqs.epa.gov/aqsweb/documents/codetables/aqi_breakpoints.html). The project reports a PM2.5-based health category only; it does not calculate the full multi-pollutant AQI.
 
 ## Data source
 
