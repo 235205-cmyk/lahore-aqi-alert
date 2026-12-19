@@ -1,10 +1,13 @@
 """Shared AQI rules, used by every script so the category is always the same.
 
-Categories come from daily PM2.5 (µg/m³) using simplified US EPA PM2.5 bands:
+Project-specific four-class grouping of daily PM2.5 (µg/m³):
     Good       <= 9.0
     Moderate   9.1 to 35.4
     Unhealthy  35.5 to 150.4
     Hazardous  > 150.4
+
+This is a simplified project grouping, not the complete current US EPA AQI.
+It combines several EPA health categories into the project's four labels.
 """
 
 LABELS = ["Good", "Moderate", "Unhealthy", "Hazardous"]
