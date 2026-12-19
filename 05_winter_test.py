@@ -96,4 +96,7 @@ if os.path.exists(summer_path):
 else:
     combined = winter
 combined.to_csv("data/model_results_powerbi.csv", index=False)
-print("\nSaved data/model_results_powerbi.csv with", len(combined), "rows")
+os.makedirs("docs", exist_ok=True)
+pd.DataFrame(per_class).to_csv("docs/classification_per_class_winter.csv", index=False)
+combined.to_csv("docs/model_results_powerbi.csv", index=False)
+print("\nSaved Power BI and website result files with", len(combined), "rows")
