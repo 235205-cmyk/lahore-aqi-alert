@@ -9,7 +9,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from aqi import category
+from aqi import LABELS, category
 
 assert category(9.0) == "Good"
 assert category(9.09) == "Good"
@@ -50,6 +50,7 @@ tree = params["tree"]
 node_count = len(tree["children_left"])
 assert all(len(tree[k]) == node_count for k in ("children_right", "feature", "threshold", "leaf_class"))
 assert node_count > 0
+assert set(tree["leaf_class"]).issubset(set(LABELS))
 
 alert = json.loads((ROOT / "docs/tomorrow_alert.json").read_text(encoding="utf-8"))
 assert {"forecast_for", "based_on_day", "predicted_pm25", "category", "advice"}.issubset(alert)
