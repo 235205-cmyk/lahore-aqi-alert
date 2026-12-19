@@ -109,7 +109,7 @@ Classification: the Decision Tree reaches accuracy 0.884 in the summer test and 
 
 - Air quality values are modelled (Copernicus CAMS), not measured at ground stations.
 - Only weather and past pollution values are used. Traffic and industrial emissions are not included.
-- Winter results come from one season. The Good class has no days in the data.
+- Winter results come from one season. The Good class has no observations: the lowest daily PM2.5 in the current cleaned dataset is about 12.25 µg/m³, above the project's Good cutoff of 9.0. A classifier cannot learn a class absent from its training labels. Do not create synthetic Good days or raise the cutoff just to make the dashboard show green; collect real low-pollution observations first.
 - The category uses simplified daily PM2.5 bands, not the full official AQI.
 
 ## Power BI
