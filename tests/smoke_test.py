@@ -1,6 +1,8 @@
 import json
 import math
+import re
 import sys
+from collections import Counter
 from pathlib import Path
 
 import pandas as pd
@@ -53,3 +55,24 @@ assert isinstance(history, list)
 assert all("forecast_for" in row and "predicted_pm25" in row for row in history)
 
 print(f"Smoke tests passed: {len(daily)} daily rows, {node_count} tree nodes, {len(history)} forecast history records.")
+
+pages = [
+    "index.html", "predict.html", "history.html", "data.html",
+    "analysis.html", "about.html", "model-results.html",
+]
+for page in pages:
+    html_path = ROOT / "docs" / page
+    html = html_path.read_text(encoding="utf-8")
+    assert "<nav" in html and "</nav>" in html, f"Navigation missing in {page}"
+    assert "data-mobile-menu-toggle" in html, f"Mobile navigation missing in {page}"
+    ids = re.findall(r'\\bid=["\\']([^"\\']+)["\\']', html)
+    duplicates = [key for key, count in Counter(ids).items() if count > 1]
+    assert not duplicates, f"Duplicate HTML IDs in {page}: {duplicates}"
+    refs = re.findall(r'(?:href|src)=["\\']([^"\\']+)["\\']', html)
+    for ref in refs:
+        if ref.startswith(("http://", "https://", "#", "mailto:", "data:", "javascript:")):
+            continue
+        local_path = (html_path.parent / ref.split("#", 1)[0]).resolve()
+        assert local_path.exists(), f"Broken local reference in {page}: {ref}"
+
+print(f"Website smoke tests passed: {len(pages)} pages and all local references.")
