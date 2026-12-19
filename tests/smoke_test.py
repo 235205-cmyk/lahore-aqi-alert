@@ -14,9 +14,13 @@ from aqi import category
 assert category(9.0) == "Good"
 assert category(9.1) == "Moderate"
 assert category(35.4) == "Moderate"
-assert category(35.5) == "Unhealthy"
-assert category(150.4) == "Unhealthy"
-assert category(150.5) == "Hazardous"
+assert category(35.5) == "Unhealthy for Sensitive Groups"
+assert category(55.4) == "Unhealthy for Sensitive Groups"
+assert category(55.5) == "Unhealthy"
+assert category(125.4) == "Unhealthy"
+assert category(125.5) == "Very Unhealthy"
+assert category(225.4) == "Very Unhealthy"
+assert category(225.5) == "Hazardous"
 
 daily = pd.read_csv(ROOT / "data/lahore_daily_clean.csv", parse_dates=["date"])
 required = {
@@ -29,7 +33,7 @@ assert not daily.empty
 assert daily["date"].is_monotonic_increasing
 assert not daily[list(required)].isna().any().any()
 assert (daily[["pm2_5", "pm10", "no2"]] >= 0).all().all()
-assert set(daily["category"]).issubset({"Good", "Moderate", "Unhealthy", "Hazardous"})
+assert set(daily["category"]).issubset({"Good", "Moderate", "Unhealthy for Sensitive Groups", "Unhealthy", "Very Unhealthy", "Hazardous"})
 assert set(daily["target_next_category"]).issubset({"Good", "Moderate", "Unhealthy", "Hazardous"})
 assert daily["date"].duplicated().sum() == 0
 
