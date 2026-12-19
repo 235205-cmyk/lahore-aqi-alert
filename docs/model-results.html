@@ -96,10 +96,10 @@ tailwind.config = {
       <li>Air quality values come from the Copernicus CAMS model, not from physical ground monitors.</li>
       <li>The models use only weather and past pollution values. Traffic and industrial data are not included.</li>
       <li>Winter results come from a single winter season, so they are preliminary.</li>
-      <li>The Good class has no days in the dataset, so no model can predict it.</li>
+      <li>The Good category has no observed days in this dataset, so the classifier cannot learn or evaluate that category.</li>
       <li>Only wind speed is available and used. Wind direction is not part of the data.</li>
-      <li>The AQI category is based on simplified daily PM2.5 bands. It is not the full official AQI index, which also combines other pollutants.</li>
-      <li>The Moderate class has only 2 days in the winter test, so its performance cannot be reliably assessed.</li>
+      <li>The six categories use current 2024 EPA PM2.5 concentration breakpoints as a reference. This is not a full official AQI calculation, which requires additional pollutant sub-indices and regulatory data handling.</li>
+      <li>The Good class has no examples in the dataset. The rare Hazardous and Moderate classes have small test supports, so their metrics should be interpreted cautiously.</li>
       <li>The "same category as today" baseline is strong. Any model must be compared against it, and in these tests the Decision Tree does not beat it on accuracy.</li>
       <li>The models are retrained each day on the full history, so the results can change as more data arrive.</li>
     </ul>
