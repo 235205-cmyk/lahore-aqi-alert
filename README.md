@@ -5,7 +5,7 @@ Instructor: Mustajab Hussain.
 
 **Team (registration numbers):** Maiza Fatima (235205), Aatiqa Qadeer (235125), Tayyaba Shaheen (235161).
 
-The system downloads two years of hourly air quality and weather data for Lahore, cleans it, trains prediction models, and publishes a next-day PM2.5 forecast and AQI category on a website. The forecast runs every day automatically (GitHub Actions). A browser page lets users enter their own values and get a prediction, and a history page compares past forecasts with what actually happened.
+The system downloads two years of hourly air quality and weather data for Lahore, cleans it, trains prediction models, and publishes a next-day PM2.5 forecast and PM2.5 health category on a website. The forecast runs every day automatically (GitHub Actions). A browser page lets users enter their own values and get a prediction, and a history page compares past forecasts with what actually happened.
 
 ## Links
 
