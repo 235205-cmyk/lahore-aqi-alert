@@ -116,6 +116,10 @@ Classification: the Decision Tree reaches accuracy 0.884 in the summer test and 
 
 `DS Semester Project.pbix` is the Power BI Desktop file. It reads `data/lahore_daily_clean.csv` and `data/model_results_powerbi.csv`. After the data changes, open the file and choose **Home > Refresh**.
 
+## PM2.5 category reference
+
+The six concentration bands follow the current US EPA PM2.5 AQI breakpoints (24-hour concentration reference): [EPA AQI Breakpoints](https://aqs.epa.gov/aqsweb/documents/codetables/aqi_breakpoints.html). The project reports a PM2.5-based health category only; it does not calculate the full multi-pollutant AQI.
+
 ## Data source
 
 Open-Meteo Air Quality API and Historical Weather API (https://open-meteo.com). Copernicus Atmosphere Monitoring Service (CAMS) model data.
