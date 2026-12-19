@@ -65,10 +65,10 @@ for page in pages:
     html = html_path.read_text(encoding="utf-8")
     assert "<nav" in html and "</nav>" in html, f"Navigation missing in {page}"
     assert "data-mobile-menu-toggle" in html, f"Mobile navigation missing in {page}"
-    ids = re.findall(r'\\bid=["\\']([^"\\']+)["\\']', html)
+    ids = re.findall(r'\\bid="([^"]+)"', html)
     duplicates = [key for key, count in Counter(ids).items() if count > 1]
     assert not duplicates, f"Duplicate HTML IDs in {page}: {duplicates}"
-    refs = re.findall(r'(?:href|src)=["\\']([^"\\']+)["\\']', html)
+    refs = re.findall(r'(?:href|src)="([^"]+)"', html)
     for ref in refs:
         if ref.startswith(("http://", "https://", "#", "mailto:", "data:", "javascript:")):
             continue
