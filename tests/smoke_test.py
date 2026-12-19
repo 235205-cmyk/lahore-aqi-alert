@@ -1,12 +1,13 @@
 import json
 import math
+import sys
 from pathlib import Path
 
 import pandas as pd
 
-from aqi import category
-
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from aqi import category
 
 assert category(9.0) == "Good"
 assert category(9.1) == "Moderate"
