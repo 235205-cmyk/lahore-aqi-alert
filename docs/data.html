@@ -186,7 +186,7 @@ document.addEventListener("DOMContentLoaded", function () {
   if (!header || !nav) return;
   const row = nav.parentElement;
   row.style.position = "relative";
-  let toggle = header.querySelector("[data-mobile-menu-toggle]");
+  let toggle = header.querySelector("[data-mobile-menu-toggle]") || header.querySelector('button[aria-label="Open menu"]');
   if (!toggle) {
     toggle = document.createElement("button");
     toggle.type = "button";
