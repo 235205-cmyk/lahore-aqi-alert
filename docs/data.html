@@ -159,7 +159,25 @@
   </div>
 </section>
 
-</div></div></main>
+</div></div><section class="mt-10 bg-white rounded-xl p-6 shadow-sm">
+  <h2 class="font-serif text-2xl text-primary-container">PM2.5 health category reference</h2>
+  <p class="text-sm text-on-surface-variant mt-2">The project uses the current 2024 US EPA 24-hour PM2.5 concentration breakpoints as a reference. Concentrations are truncated to one decimal place before classification. This is a PM2.5 category indicator, not a complete multi-pollutant AQI calculation.</p>
+  <div class="overflow-x-auto mt-4">
+    <table class="w-full text-sm">
+      <thead><tr><th class="text-left py-2">Category</th><th class="text-left py-2">Daily PM2.5 concentration (µg/m³)</th></tr></thead>
+      <tbody>
+        <tr class="border-t"><td class="py-2">Good</td><td>0.0–9.0</td></tr>
+        <tr class="border-t"><td class="py-2">Moderate</td><td>9.1–35.4</td></tr>
+        <tr class="border-t"><td class="py-2">Unhealthy for Sensitive Groups</td><td>35.5–55.4</td></tr>
+        <tr class="border-t"><td class="py-2">Unhealthy</td><td>55.5–125.4</td></tr>
+        <tr class="border-t"><td class="py-2">Very Unhealthy</td><td>125.5–225.4</td></tr>
+        <tr class="border-t"><td class="py-2">Hazardous</td><td>225.5+</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="text-xs text-on-surface-variant mt-3">Reference: <a class="underline" href="https://aqs.epa.gov/aqsweb/documents/codetables/aqi_breakpoints.html" target="_blank" rel="noopener">US EPA AQI Breakpoints</a>.</p>
+</section>
+</main>
 
 <footer class="w-full bg-surface-container-low border-t border-secondary/30 py-space-lg"><div class="max-w-7xl mx-auto px-margin text-center font-body-sm text-body-sm text-on-surface-variant">Air University, Aerospace and Aviation Campus, Kamra | BSCS-VII | Data Science Semester Project.</div></footer>
 
