@@ -29,6 +29,9 @@ if errorlevel 1 goto failed
 %PYTHON% 02_clean_data.py >> "logs_daily.txt" 2>&1
 if errorlevel 1 goto failed
 
+%PYTHON% 07_kmeans_clustering.py >> "logs_daily.txt" 2>&1
+if errorlevel 1 goto failed
+
 %PYTHON% 06_predict_tomorrow.py >> "logs_daily.txt" 2>&1
 if errorlevel 1 goto failed
 
