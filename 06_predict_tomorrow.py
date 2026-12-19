@@ -133,7 +133,7 @@ for i in log.index:
         log.at[i, "category"] = category(float(log.at[i, "predicted_pm25"]))
     if pd.notna(log.at[i, "actual_pm25"]):
         log.at[i, "actual_category"] = category(float(log.at[i, "actual_pm25"]))
-    if log.at[i, "dt_category"] in {"Good", "Moderate", "Unhealthy", "Hazardous"}:
+    if str(log.at[i, "made_on"]) < "2026-12-19" and log.at[i, "dt_category"] in {"Good", "Moderate", "Unhealthy", "Hazardous"}:
         log.at[i, "dt_category"] = "Legacy 4-class model"
 
 # Today's forecast replaces any earlier forecast for the same day
