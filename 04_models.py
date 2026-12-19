@@ -5,6 +5,7 @@ Permitted algorithms used (brief list): Linear Regression, Random Forest, KNN
 Baselines (not models): "tomorrow = today" and majority class, plus a
 "same category as today" classification baseline.
 """
+import json
 import os
 
 import matplotlib.pyplot as plt
@@ -24,6 +25,7 @@ from sklearn.tree import DecisionTreeClassifier
 from aqi import LABELS, category
 
 os.makedirs("figures", exist_ok=True)
+os.makedirs("docs/figures", exist_ok=True)
 os.makedirs("data", exist_ok=True)
 
 df = pd.read_csv("data/lahore_daily_clean.csv", parse_dates=["date"], index_col="date")
@@ -111,7 +113,9 @@ for name, pred in cls_pred.items():
         ConfusionMatrixDisplay(cm, display_labels=LABELS).plot(cmap="Reds")
         plt.title(f"Confusion matrix: {name} (summer test)")
         plt.tight_layout()
-        plt.savefig(f"figures/05_cm_{name.replace(' ', '_').lower()}.png", dpi=150)
+        cm_path = f"05_cm_{name.replace(' ', '_').lower()}.png"
+        plt.savefig(f"figures/{cm_path}", dpi=150)
+        plt.savefig(f"docs/figures/{cm_path}", dpi=150)
         plt.close()
 
 print(pd.DataFrame(summary).to_string(index=False))
@@ -120,4 +124,36 @@ print(pd.DataFrame(per_class).to_string(index=False))
 
 pd.DataFrame(rows).to_csv("data/model_results_summer.csv", index=False)
 pd.DataFrame(per_class).to_csv("data/classification_per_class_summer.csv", index=False)
-print("\nSaved data/model_results_summer.csv and data/classification_per_class_summer.csv")
+os.makedirs("docs", exist_ok=True)
+pd.DataFrame(rows).to_csv("docs/model_results_summer.csv", index=False)
+pd.DataFrame(per_class).to_csv("docs/classification_per_class_summer.csv", index=False)
+print("\nSaved summer results in data/ and docs/")
+
+
+# ---------- 3. Export full-history models for the browser Predict page ----------
+full_df = pd.read_csv("data/lahore_daily_clean.csv", parse_dates=["date"], index_col="date")
+full_scaler = StandardScaler().fit(full_df[FEATURES])
+full_X = full_scaler.transform(full_df[FEATURES])
+full_reg = LinearRegression().fit(full_X, full_df["target_next_pm25"])
+full_clf = DecisionTreeClassifier(max_depth=5, class_weight="balanced", random_state=42)
+full_clf.fit(full_X, full_df["target_next_category"])
+full_tree = full_clf.tree_
+browser_params = {
+    "features": FEATURES,
+    "scaler_mean": full_scaler.mean_.tolist(),
+    "scaler_scale": full_scaler.scale_.tolist(),
+    "lr_coef": full_reg.coef_.tolist(),
+    "lr_intercept": float(full_reg.intercept_),
+    "tree": {
+        "children_left": full_tree.children_left.tolist(),
+        "children_right": full_tree.children_right.tolist(),
+        "feature": full_tree.feature.tolist(),
+        "threshold": full_tree.threshold.tolist(),
+        "leaf_class": [str(full_clf.classes_[int(np.argmax(v))]) for v in full_tree.value[:, 0, :]],
+    },
+    "trained_on_days": int(len(full_df)),
+    "last_training_day": str(full_df.index[-1].date()),
+}
+with open("docs/model_params.json", "w", encoding="utf-8") as f:
+    json.dump(browser_params, f, indent=1)
+print(f"\nExported browser models trained on {len(full_df)} days.")
