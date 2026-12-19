@@ -24,6 +24,7 @@ from sklearn.tree import DecisionTreeClassifier
 from aqi import LABELS, category
 
 os.makedirs("figures", exist_ok=True)
+os.makedirs("docs/figures", exist_ok=True)
 os.makedirs("data", exist_ok=True)
 
 df = pd.read_csv("data/lahore_daily_clean.csv", parse_dates=["date"], index_col="date")
@@ -111,7 +112,9 @@ for name, pred in cls_pred.items():
         ConfusionMatrixDisplay(cm, display_labels=LABELS).plot(cmap="Reds")
         plt.title(f"Confusion matrix: {name} (summer test)")
         plt.tight_layout()
-        plt.savefig(f"figures/05_cm_{name.replace(' ', '_').lower()}.png", dpi=150)
+        cm_path = f"05_cm_{name.replace(' ', '_').lower()}.png"
+        plt.savefig(f"figures/{cm_path}", dpi=150)
+        plt.savefig(f"docs/figures/{cm_path}", dpi=150)
         plt.close()
 
 print(pd.DataFrame(summary).to_string(index=False))
