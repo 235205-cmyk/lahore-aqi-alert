@@ -120,4 +120,7 @@ print(pd.DataFrame(per_class).to_string(index=False))
 
 pd.DataFrame(rows).to_csv("data/model_results_summer.csv", index=False)
 pd.DataFrame(per_class).to_csv("data/classification_per_class_summer.csv", index=False)
-print("\nSaved data/model_results_summer.csv and data/classification_per_class_summer.csv")
+os.makedirs("docs", exist_ok=True)
+pd.DataFrame(rows).to_csv("docs/model_results_summer.csv", index=False)
+pd.DataFrame(per_class).to_csv("docs/classification_per_class_summer.csv", index=False)
+print("\nSaved summer results in data/ and docs/")
