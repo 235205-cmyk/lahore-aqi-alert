@@ -12,8 +12,10 @@ sys.path.insert(0, str(ROOT))
 from aqi import category
 
 assert category(9.0) == "Good"
+assert category(9.09) == "Good"
 assert category(9.1) == "Moderate"
 assert category(35.4) == "Moderate"
+assert category(35.49) == "Moderate"
 assert category(35.5) == "Unhealthy for Sensitive Groups"
 assert category(55.4) == "Unhealthy for Sensitive Groups"
 assert category(55.5) == "Unhealthy"
