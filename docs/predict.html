@@ -182,7 +182,7 @@ form.addEventListener("submit", async (e) => {
   if (!params) { errorsEl.textContent = "Model is still loading, please try again."; return; }
 
   const s = scaleRow(values, params);
-  const pm = linearPredict(s, params);
+  const pm = Math.max(0, linearPredict(s, params));
   const cat = category(Math.max(0, pm));
   const dt = treePredict(s, params);
 
