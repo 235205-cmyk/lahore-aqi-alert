@@ -40,7 +40,7 @@ tailwind.config = {
   <section>
     <p class="text-xs uppercase tracking-widest text-secondary">04 / Model Results</p>
     <h1 class="font-serif text-4xl text-primary-container mt-2">How well do the models predict?</h1>
-    <p class="text-on-surface-variant mt-3">Two baselines, a majority-class baseline, and three permitted models were compared on two test periods: a summer test (last 146 days of the dataset) and a winter test (120 days, November 2025 to February 2026, when smog peaks). For PM2.5, the models are Linear Regression, Random Forest and KNN. For the AQI category, they are Logistic Regression, Decision Tree and KNN. Linear Regression (PM2.5) and Decision Tree (category) are the models used in the daily forecast.</p>
+    <p class="text-on-surface-variant mt-3">Two baselines, a majority-class baseline, and three permitted models were compared on two fixed test periods: a summer test (146 days, from the fixed study window ending 30 October 2026) and a winter test (120 days, November 2025 to February 2026, when smog peaks). Later daily data updates do not shift the reported summer test window. For PM2.5, the models are Linear Regression, Random Forest and KNN. For the AQI category, they are Logistic Regression, Decision Tree and KNN. Linear Regression (PM2.5) and Decision Tree (category) are the models used in the daily forecast.</p>
   </section>
 
   <section class="space-y-5">
