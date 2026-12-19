@@ -1,6 +1,8 @@
 name: Daily AQI update
 
 on:
+  push:
+    branches: [main]
   schedule:
     - cron: "0 3 * * *"        # 03:00 UTC = 08:00 Pakistan time, every day
   workflow_dispatch:           # also allows a manual run from the Actions tab
@@ -10,6 +12,7 @@ permissions:
 
 jobs:
   update:
+    if: github.actor != 'github-actions[bot]'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
