@@ -15,7 +15,12 @@ tailwind.config = { theme: { extend: { colors: {
 <style>
 body{font-family:Inter,sans-serif}
 .cell{min-height:64px}
-.cat-Good{background:#cfe5b8}.cat-Moderate{background:#fed255}.cat-Unhealthy{background:#b0213a;color:#fff}.cat-Hazardous{background:#570013;color:#fff}
+.cat-Good{background:#cfe5b8;color:#1f3a10}
+.cat-Moderate{background:#fed255;color:#584400}
+.cat-Unhealthy-for-Sensitive-Groups{background:#f5a623;color:#3d2500}
+.cat-Unhealthy{background:#e34b4b;color:#fff}
+.cat-Very-Unhealthy{background:#8b5cf6;color:#fff}
+.cat-Hazardous{background:#570013;color:#fff}
 </style>
 </head>
 <body class="bg-surface text-on-surface min-h-screen">
@@ -57,7 +62,9 @@ body{font-family:Inter,sans-serif}
       <div class="flex flex-wrap gap-3 mt-4 text-xs">
         <span><i class="inline-block w-3 h-3 cat-Good align-middle"></i> Good</span>
         <span><i class="inline-block w-3 h-3 cat-Moderate align-middle"></i> Moderate</span>
+        <span><i class="inline-block w-3 h-3 cat-Unhealthy-for-Sensitive-Groups align-middle"></i> Unhealthy for Sensitive Groups</span>
         <span><i class="inline-block w-3 h-3 cat-Unhealthy align-middle"></i> Unhealthy</span>
+        <span><i class="inline-block w-3 h-3 cat-Very-Unhealthy align-middle"></i> Very Unhealthy</span>
         <span><i class="inline-block w-3 h-3 cat-Hazardous align-middle"></i> Hazardous</span>
         <span class="text-on-surface-variant">Grey = no forecast saved for that day</span>
       </div>
@@ -120,7 +127,7 @@ function renderCalendar() {
     if (!d) return `<div class="cell"></div>`;
     const key = `${y}-${String(m + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
     const r = byDay[key];
-    const cls = r ? `cat-${r.actual_category || r.category}` : "bg-gray-100";
+    const cls = r ? `cat-${(r.actual_category || r.category).replace(/\s+/g, "-")}` : "bg-gray-100";
     const mark = r && r.actual_pm25 != null ? (r.category === r.actual_category ? " ✓" : " ✗") : "";
     return `<button data-day="${key}" class="cell ${cls} rounded-md text-sm p-1 text-left hover:ring-2 ring-primary">
               <span class="font-semibold">${d}</span><span class="text-xs">${mark}</span></button>`;
