@@ -103,7 +103,7 @@ The `Project validation` GitHub Actions workflow checks Python syntax, rebuilds 
 
 Summer test (146 days): Linear Regression RMSE 15.42 µg/m³ (baseline 17.40, R² 0.31). Winter test (120 days): Linear Regression RMSE 25.20 (baseline 26.53, R² 0.72).
 
-Classification: the Decision Tree reaches accuracy 0.884 in the summer test and 0.833 in the winter test. The "same category as today" baseline is stronger on accuracy (0.959 and 0.850). The Decision Tree finds more Hazardous days in winter (recall 0.88 vs 0.73), which is the trade-off for health alerts. Full tables are on the Model Results page.
+Classification: the Decision Tree reaches accuracy 0.884 in the summer test and 0.833 in the winter test. The "same category as today" baseline is stronger on accuracy (0.959 and 0.850). In the winter test, the Decision Tree has higher Hazardous F1 than Logistic Regression (0.767 vs 0.593) and higher recall than the same-category baseline (0.88 vs 0.73). Logistic Regression has slightly higher Hazardous recall than the Decision Tree (0.92 vs 0.88), so the Decision Tree does not find more Hazardous days than every comparison model. Full tables are on the Model Results page.
 
 ## Limitations
 
