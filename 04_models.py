@@ -28,6 +28,11 @@ os.makedirs("data", exist_ok=True)
 
 df = pd.read_csv("data/lahore_daily_clean.csv", parse_dates=["date"], index_col="date")
 
+# Keep the reported summer evaluation fixed to the two-year study window.
+df = df.loc[df.index <= "2026-10-30"].copy()
+if df.empty:
+    raise RuntimeError("No data is available for the summer evaluation window.")
+
 FEATURES = ["pm2_5", "pm10", "no2", "temperature", "humidity", "wind_speed",
             "rainfall", "month", "day_of_week", "pm25_lag1", "pm25_roll3"]
 X = df[FEATURES]

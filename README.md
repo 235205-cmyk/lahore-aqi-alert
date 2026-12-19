@@ -27,7 +27,7 @@ Only algorithms from the course's permitted list are used for the predictive mod
 | Next-day PM2.5 (regression) | Linear Regression (final model), Random Forest, KNN | "Tomorrow = today" |
 | Next-day AQI category (classification) | Decision Tree (final model), Logistic Regression, KNN | Majority class, "same category as today" |
 
-Preprocessing: linear interpolation for short gaps (up to 3 hours), daily averages, lag and rolling features, standard scaling fitted on training data only, and a time-based 80/20 split (no shuffling, so no future data leaks into training). Evaluation: RMSE, MAE, R², accuracy, precision, recall, F1 and confusion matrices.
+Preprocessing: linear interpolation for short gaps (up to 3 hours), daily averages, lag and rolling features, standard scaling fitted on training data only, and a time-based 80/20 split (no shuffling, so no future data leaks into training). The summer evaluation uses the fixed two-year window ending 31 October 2026. Since each row predicts the following day, feature rows end on 30 October and the held-out test remains 146 days; later daily updates do not silently change the reported summer test. Evaluation: RMSE, MAE, R², accuracy, precision, recall, F1 and confusion matrices.
 
 ## Folder structure
 
@@ -87,6 +87,10 @@ Open the **Predict** page and click **Fill an example**. The page fills in sampl
 5. commits the updated `data/` and `docs/` folders, so GitHub Pages publishes the new version.
 
 It can also be started by hand from the **Actions** tab (**Run workflow**). The computer does not need to be on.
+
+## Automated validation
+
+The `Project validation` GitHub Actions workflow checks Python syntax, rebuilds the cleaned dataset, runs exploratory analysis, trains and evaluates the summer and winter models, and validates the generated project data and model files. It runs on pull requests targeting `main` and pushes to `main`.
 
 ## Deploy with GitHub Pages
 

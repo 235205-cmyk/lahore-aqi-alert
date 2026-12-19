@@ -20,6 +20,8 @@ from zoneinfo import ZoneInfo
 import numpy as np
 import pandas as pd
 import requests
+from requests.adapters import HTTPAdapter
+from urllib3.util.retry import Retry
 from sklearn.linear_model import LinearRegression
 from sklearn.preprocessing import StandardScaler
 from sklearn.tree import DecisionTreeClassifier
@@ -32,6 +34,10 @@ FEATURES = ["pm2_5", "pm10", "no2", "temperature", "humidity", "wind_speed",
 HISTORY_CSV = "data/forecast_history.csv"
 HISTORY_COLUMNS = ["made_on", "forecast_for", "predicted_pm25", "category", "dt_category",
                    "actual_pm25", "actual_category", "abs_error"]
+
+SESSION = requests.Session()
+RETRY = Retry(total=4, connect=4, read=4, backoff_factor=2, status_forcelist=(429, 500, 502, 503, 504), allowed_methods=frozenset(["GET"]))
+SESSION.mount("https://", HTTPAdapter(max_retries=RETRY))
 
 # Today's date in Lahore. AQI_TODAY is only used for testing.
 today = pd.Timestamp(os.environ.get("AQI_TODAY") or datetime.now(ZoneInfo(TZ)).date())
@@ -56,9 +62,12 @@ WX_URL = "https://api.open-meteo.com/v1/forecast"
 def fetch(url, hourly):
     params = {"latitude": LAT, "longitude": LON, "hourly": hourly,
               "past_days": 10, "forecast_days": 1, "timezone": TZ}
-    r = requests.get(url, params=params, timeout=60)
+    r = SESSION.get(url, params=params, timeout=(10, 120))
     r.raise_for_status()
-    return pd.DataFrame(r.json()["hourly"])
+    payload = r.json()
+    if "hourly" not in payload:
+        raise RuntimeError(f"API response did not contain hourly data for {url}: {payload}")
+    return pd.DataFrame(payload["hourly"])
 
 
 air = fetch(AIR_URL, "pm2_5,pm10,nitrogen_dioxide").rename(columns={"nitrogen_dioxide": "no2"})
@@ -86,7 +95,7 @@ row = {
 x = scaler.transform(pd.DataFrame([row])[FEATURES])
 
 # ---------- 5. Predict ----------
-pm_pred = float(reg.predict(x)[0])
+pm_pred = max(0.0, float(reg.predict(x)[0]))
 cat = category(pm_pred)                  # category follows the PM2.5 value
 dt_cat = str(clf.predict(x)[0])          # Decision Tree's own category, shown for comparison
 forecast_for = base + pd.Timedelta(days=1)
