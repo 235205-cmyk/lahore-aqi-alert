@@ -261,6 +261,21 @@
     </article>
 
   </section>
+
+<section class="bg-surface-container-low rounded-xl p-6 md:p-8 flex flex-col gap-5">
+  <div class="flex flex-col gap-2">
+    <span class="text-xs uppercase tracking-widest text-secondary">03 / Unsupervised Learning</span>
+    <h2 class="font-serif text-2xl text-on-surface">K-Means: Three Pollution Groups</h2>
+    <p class="text-sm text-on-surface-variant max-w-4xl">K-Means groups daily observations using PM2.5, PM10 and NO₂ after standardization. The groups are named Low, Moderate and High by their mean PM2.5. These are relative patterns within this dataset, not official AQI categories.</p>
+  </div>
+  <div class="bg-surface rounded-xl p-4 shadow-sm flex flex-col gap-3">
+    <img src="assets/kmeans_clusters.png" alt="K-Means scatter plot of daily PM2.5 and PM10 pollution groups" class="w-full rounded-lg"/>
+    <p class="text-xs text-on-surface-variant">Each point is one day. Clustering uses PM2.5, PM10 and NO₂; PM2.5 and PM10 are shown for visualization.</p>
+    <a href="assets/kmeans_clusters.csv" class="text-sm font-semibold text-primary underline">Download daily cluster assignments (CSV)</a>
+    <a href="assets/kmeans_summary.csv" class="text-sm font-semibold text-primary underline">Download cluster summary (CSV)</a>
+  </div>
+  <p class="text-xs text-on-surface-variant">K-Means is an unsupervised exploratory method. It does not forecast tomorrow's air quality and does not replace the supervised regression or classification models. Clusters are recalculated when new data is added.</p>
+</section>
 </div>
 </main>
 
