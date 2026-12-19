@@ -29,7 +29,7 @@ os.makedirs("data", exist_ok=True)
 df = pd.read_csv("data/lahore_daily_clean.csv", parse_dates=["date"], index_col="date")
 
 # Keep the reported summer evaluation fixed to the two-year study window.
-df = df.loc[df.index <= "2026-10-31"].copy()
+df = df.loc[df.index <= "2026-10-30"].copy()
 if df.empty:
     raise RuntimeError("No data is available for the summer evaluation window.")
 
