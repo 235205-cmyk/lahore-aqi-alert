@@ -27,7 +27,7 @@ Only algorithms from the course's permitted list are used for the predictive mod
 | Next-day PM2.5 (regression) | Linear Regression (final model), Random Forest, KNN | "Tomorrow = today" |
 | Next-day AQI category (classification) | Decision Tree (final model), Logistic Regression, KNN | Majority class, "same category as today" |
 
-Preprocessing: linear interpolation for short gaps (up to 3 hours), daily averages, lag and rolling features, standard scaling fitted on training data only, and a time-based 80/20 split (no shuffling, so no future data leaks into training). Evaluation: RMSE, MAE, R², accuracy, precision, recall, F1 and confusion matrices.
+Preprocessing: linear interpolation for short gaps (up to 3 hours), daily averages, lag and rolling features, standard scaling fitted on training data only, and a time-based 80/20 split (no shuffling, so no future data leaks into training). The summer evaluation is fixed to data through 31 October 2026 (146 test days) so later daily forecast updates do not silently change the reported summer test. Evaluation: RMSE, MAE, R², accuracy, precision, recall, F1 and confusion matrices.
 
 ## Folder structure
 
