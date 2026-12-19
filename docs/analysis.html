@@ -72,14 +72,14 @@
         <div class="relative bg-surface rounded-lg p-4 mt-auto shadow-sm">
           <div class="flex items-center justify-between mb-2">
             <span class="text-xs text-on-surface-variant">PM2.5 (µg/m³)</span>
-            <span class="text-xs text-primary-container">Dashed line: 35.5 (Unhealthy starts)</span>
+            <span class="text-xs text-primary-container">Dashed line: 55.5 (Unhealthy starts)</span>
           </div>
           <svg aria-label="Bar chart of average PM2.5 by month" class="w-full h-44 text-primary-container" role="img" viewBox="0 0 420 170">
             <line stroke="currentColor" stroke-dasharray="3 3" stroke-opacity="0.12" x1="36" x2="405" y1="25" y2="25"></line>
             <line stroke="currentColor" stroke-dasharray="3 3" stroke-opacity="0.12" x1="36" x2="405" y1="65" y2="65"></line>
             <line stroke="currentColor" stroke-dasharray="3 3" stroke-opacity="0.12" x1="36" x2="405" y1="105" y2="105"></line>
             <line stroke="currentColor" stroke-opacity="0.2" x1="36" x2="405" y1="145" y2="145"></line>
-            <line stroke="#ecc246" stroke-dasharray="4 3" stroke-width="1.5" x1="36" x2="405" y1="116.6" y2="116.6"></line>
+            <line stroke="#ecc246" stroke-dasharray="4 3" stroke-width="1.5" x1="36" x2="405" y1="100.6" y2="100.6"></line>
             <text class="fill-on-surface-variant" font-size="9" text-anchor="end" x="30" y="29">150</text>
             <text class="fill-on-surface-variant" font-size="9" text-anchor="end" x="30" y="69">100</text>
             <text class="fill-on-surface-variant" font-size="9" text-anchor="end" x="30" y="109">50</text>
@@ -214,19 +214,23 @@
           <div class="flex flex-wrap items-center gap-2 text-xs">
             <span class="px-3 py-1 rounded-full bg-surface-container text-on-surface">Good: 0%</span>
             <span class="px-3 py-1 rounded-full bg-secondary-container text-on-secondary-fixed">Moderate: 15%</span>
-            <span class="px-3 py-1 rounded-full bg-primary-container text-on-primary">Unhealthy: 77%</span>
-            <span class="px-3 py-1 rounded-full bg-tertiary text-on-tertiary">Hazardous: 7%</span>
+            <span class="px-3 py-1 rounded-full bg-orange-200 text-orange-950">Unhealthy for Sensitive Groups: 31%</span>
+            <span class="px-3 py-1 rounded-full bg-red-600 text-white">Unhealthy: 41%</span>
+            <span class="px-3 py-1 rounded-full bg-purple-600 text-white">Very Unhealthy: 12%</span>
+            <span class="px-3 py-1 rounded-full bg-tertiary text-on-tertiary">Hazardous: 1%</span>
           </div>
         </div>
-        <p class="text-sm text-on-tertiary-fixed-variant max-w-3xl">These are simplified project categories based on daily PM2.5, not the complete official AQI scale. In the 727-day study window, 0 days were at or below 9.0 µg/m³ (Good), 111 were Moderate (15.3%), 563 were Unhealthy (77.4%), and 53 were Hazardous (7.3%). The lowest observed daily PM2.5 was 12.25 µg/m³, so the dataset contains no Good examples. Because the classifier is trained on these observed labels, it cannot learn to predict Good until real Good-category observations are collected.</p>
+        <p class="text-sm text-on-tertiary-fixed-variant max-w-3xl">These six labels use the current 2024 EPA PM2.5 concentration breakpoints as a reference. They are project-level PM2.5 categories, not a complete official AQI calculation. The 727-day study window contains 0 Good days, 111 Moderate days (15.3%), 226 Unhealthy for Sensitive Groups days (31.1%), 301 Unhealthy days (41.4%), 84 Very Unhealthy days (11.6%), and 5 Hazardous days (0.7%). The lowest daily PM2.5 is 12.25 µg/m³, so there are no real Good examples for the classifier to learn.</p>
         <div class="flex flex-col gap-4 bg-surface rounded-lg p-4 shadow-sm">
           <div class="w-full h-8 rounded-lg overflow-hidden flex shadow-sm">
             <div class="bg-surface-container h-full" style="width: 0%"></div>
             <div class="bg-secondary-container h-full flex items-center justify-center text-on-secondary-fixed text-xs font-semibold" style="width: 15.3%">15%</div>
-            <div class="bg-primary-container h-full flex items-center justify-center text-on-primary text-xs font-semibold" style="width: 77.4%">77%</div>
-            <div class="bg-tertiary h-full flex items-center justify-center text-on-tertiary text-xs font-semibold" style="width: 7.3%">7%</div>
+            <div class="h-full flex items-center justify-center text-xs font-semibold" style="width: 31.1%;background:#f5a623;color:#3d2500">31%</div>
+            <div class="h-full flex items-center justify-center text-white text-xs font-semibold" style="width: 41.4%;background:#e34b4b">41%</div>
+            <div class="h-full flex items-center justify-center text-white text-xs font-semibold" style="width: 11.6%;background:#8b5cf6">12%</div>
+            <div class="bg-tertiary h-full flex items-center justify-center text-on-tertiary text-xs font-semibold" style="width: 0.7%">1%</div>
           </div>
-          <div class="grid grid-cols-1 md:grid-cols-4 gap-3">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
             <div class="flex items-center justify-between p-3 rounded-lg bg-surface-container-low">
               <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-surface-container"></span><span class="font-semibold text-on-surface">Good</span></div>
               <span class="text-sm text-on-surface-variant">0 days</span>
@@ -236,12 +240,20 @@
               <span class="text-sm text-on-surface-variant">111 days</span>
             </div>
             <div class="flex items-center justify-between p-3 rounded-lg bg-surface-container-low">
-              <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-primary-container"></span><span class="font-semibold text-on-surface">Unhealthy</span></div>
-              <span class="text-sm text-on-surface-variant">563 days</span>
+              <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-primary-container"></span><span class="font-semibold text-on-surface">Unhealthy for Sensitive Groups</span></div>
+              <span class="text-sm text-on-surface-variant">226 days</span>
+            </div>
+            <div class="flex items-center justify-between p-3 rounded-lg bg-surface-container-low">
+              <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-tertiary"></span><span class="font-semibold text-on-surface">Unhealthy</span></div>
+              <span class="text-sm text-on-surface-variant">301 days</span>
+            </div>
+            <div class="flex items-center justify-between p-3 rounded-lg bg-surface-container-low">
+              <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full" style="background:#8b5cf6"></span><span class="font-semibold text-on-surface">Very Unhealthy</span></div>
+              <span class="text-sm text-on-surface-variant">84 days</span>
             </div>
             <div class="flex items-center justify-between p-3 rounded-lg bg-surface-container-low">
               <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-tertiary"></span><span class="font-semibold text-on-surface">Hazardous</span></div>
-              <span class="text-sm text-on-surface-variant">53 days</span>
+              <span class="text-sm text-on-surface-variant">5 days</span>
             </div>
           </div>
         </div>
