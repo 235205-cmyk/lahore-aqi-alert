@@ -52,6 +52,16 @@ assert all(len(tree[k]) == node_count for k in ("children_right", "feature", "th
 assert node_count > 0
 assert set(tree["leaf_class"]).issubset(set(LABELS))
 
+clusters = pd.read_csv(ROOT / "data/kmeans_clusters.csv")
+cluster_summary = pd.read_csv(ROOT / "data/kmeans_summary.csv")
+assert len(clusters) == len(daily)
+assert clusters["date"].is_unique
+assert set(clusters["pollution_group"]) == {"Low pollution", "Moderate pollution", "High pollution"}
+assert len(cluster_summary) == 3
+assert (ROOT / "docs/assets/kmeans_clusters.png").exists()
+assert (ROOT / "docs/assets/kmeans_clusters.csv").exists()
+assert (ROOT / "docs/assets/kmeans_summary.csv").exists()
+
 alert = json.loads((ROOT / "docs/tomorrow_alert.json").read_text(encoding="utf-8"))
 assert {"forecast_for", "based_on_day", "predicted_pm25", "category", "advice"}.issubset(alert)
 assert math.isfinite(float(alert["predicted_pm25"]))
