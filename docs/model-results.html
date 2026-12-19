@@ -78,19 +78,7 @@ tailwind.config = {
     </div>
   </section>
 
-  <section class="space-y-5">
-    <h2 class="font-serif text-2xl text-primary-container">Precision and recall (summer test, macro average)</h2>
-    <table class="w-full text-sm"><thead><tr><th class="text-left py-2">Model</th><th class="text-left py-2">Accuracy</th><th class="text-left py-2">Macro Precision</th><th class="text-left py-2">Macro Recall</th><th class="text-left py-2">Macro F1</th></tr></thead><tbody><tr class="border-t"><td class="py-2">Majority-class baseline</td><td class="py-2">0.952</td><td class="py-2">0.476</td><td class="py-2">0.500</td><td class="py-2">0.488</td></tr><tr class="border-t"><td class="py-2">Same category as today (baseline)</td><td class="py-2">0.959</td><td class="py-2">0.774</td><td class="py-2">0.774</td><td class="py-2">0.775</td></tr><tr class="border-t"><td class="py-2">Logistic Regression</td><td class="py-2">0.856</td><td class="py-2">0.579</td><td class="py-2">0.721</td><td class="py-2">0.598</td></tr><tr class="border-t"><td class="py-2">Decision Tree</td><td class="py-2">0.884</td><td class="py-2">0.579</td><td class="py-2">0.668</td><td class="py-2">0.599</td></tr><tr class="border-t"><td class="py-2">KNN (k = 15)</td><td class="py-2">0.938</td><td class="py-2">0.604</td><td class="py-2">0.560</td><td class="py-2">0.575</td></tr></tbody></table>
-    <p class="text-on-surface-variant mt-3">Macro values average the classes equally, using the two classes that appear in the summer test (Moderate and Unhealthy). Logistic Regression has the highest recall, so it finds more days of each class. Decision Tree has slightly higher accuracy than Logistic Regression.</p>
-  </section>
-
-  <section class="space-y-5">
-    <h2 class="font-serif text-2xl text-primary-container">Precision and recall per class (winter test)</h2>
-    <table class="w-full text-sm"><thead><tr><th class="text-left py-2">Class (true days)</th><th class="text-left py-2">LR Precision</th><th class="text-left py-2">LR Recall</th><th class="text-left py-2">DT Precision</th><th class="text-left py-2">DT Recall</th></tr></thead><tbody><tr class="border-t"><td class="py-2">Moderate (2)</td><td class="py-2">0.20</td><td class="py-2">0.50</td><td class="py-2">0.00</td><td class="py-2">0.00</td></tr><tr class="border-t"><td class="py-2">Unhealthy (92)</td><td class="py-2">0.95</td><td class="py-2">0.62</td><td class="py-2">0.94</td><td class="py-2">0.84</td></tr><tr class="border-t"><td class="py-2">Hazardous (26)</td><td class="py-2">0.44</td><td class="py-2">0.92</td><td class="py-2">0.68</td><td class="py-2">0.88</td></tr></tbody></table>
-    <p class="text-on-surface-variant mt-3">Good has no days in the winter test, so it is not shown. Precision tells how often a predicted class was correct. Recall tells how many real days of that class were found. Decision Tree has higher Unhealthy recall (84% vs 62%) and Hazardous F1 (0.88 vs 0.68) than Logistic Regression. Logistic Regression has slightly higher Hazardous recall (92% vs 88%), so it identifies a few more of the actual Hazardous days.</p>
-  </section>
-
-  <section class="bg-surface-low rounded-xl p-6 shadow-sm">
+      <section class="bg-surface-low rounded-xl p-6 shadow-sm">
     <h2 class="font-serif text-xl text-primary-container">Limitations</h2>
     <ul class="list-disc pl-6 mt-3 space-y-2 text-on-surface-variant text-sm">
       <li>Air quality values come from the Copernicus CAMS model, not from physical ground monitors.</li>
