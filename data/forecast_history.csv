@@ -9,5 +9,6 @@ made_on,forecast_for,predicted_pm25,category,dt_category,actual_pm25,actual_cate
 2026-12-14,2026-12-15,80.4,Unhealthy,Legacy 4-class model,93.1,Unhealthy,12.7
 2026-12-16,2026-12-17,129.8,Very Unhealthy,Legacy 4-class model,92.2,Unhealthy,37.6
 2026-12-17,2026-12-18,76.8,Unhealthy,Legacy 4-class model,73.4,Unhealthy,3.4
-2026-12-18,2026-12-19,91.6,Unhealthy,Legacy 4-class model,,,
+2026-12-18,2026-12-19,91.6,Unhealthy,Legacy 4-class model,118.7,Unhealthy,27.1
 2026-12-19,2026-12-20,136.0,Very Unhealthy,Very Unhealthy,,,
+2026-12-20,2026-12-21,98.0,Unhealthy,Unhealthy,,,
