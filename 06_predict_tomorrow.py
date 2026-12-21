@@ -109,6 +109,43 @@ alert = {
     "advice": ADVICE[cat],
 }
 
+# ---------- 5b. Which inputs drive tomorrow's PM2.5 ----------
+# Linear Regression is linear in the standardized inputs, so each feature adds
+# coef * scaled_value (in µg/m³) and the intercept is the baseline. The sum is
+# exactly the model's output before the non-negative clip.
+contrib = reg.coef_ * x[0]
+intercept = float(reg.intercept_)
+if abs(intercept + float(contrib.sum()) - float(reg.predict(x)[0])) > 1e-6:
+    raise RuntimeError("Driver contributions do not add up to the prediction")
+driver_rows = [{"feature": f, "value": round(float(row[f]), 2), "contribution": round(float(c), 2)}
+               for f, c in zip(FEATURES, contrib)]
+driver_rows.sort(key=lambda d: -abs(d["contribution"]))
+alert["intercept"] = round(intercept, 2)
+alert["drivers"] = driver_rows
+alert["model"] = "Linear Regression on 11 standardized daily inputs"
+
+# Save the driver breakdown every day (one row per input, plus the intercept)
+DRIVERS_CSV = "data/daily_drivers_history.csv"
+drv_new = pd.DataFrame(
+    [{"made_on": str(today.date()), "forecast_for": alert["forecast_for"], "input": "intercept (baseline)",
+      "value": "", "contribution_ug_m3": round(intercept, 2)}]
+    + [{"made_on": str(today.date()), "forecast_for": alert["forecast_for"], "input": d["feature"],
+        "value": d["value"], "contribution_ug_m3": d["contribution"]} for d in driver_rows])
+if os.path.exists(DRIVERS_CSV):
+    drv_old = pd.read_csv(DRIVERS_CSV, dtype={"made_on": str, "forecast_for": str, "input": str, "value": str})
+    drv_old = drv_old[drv_old["forecast_for"] != alert["forecast_for"]]
+    drv_all = pd.concat([drv_old, drv_new], ignore_index=True)
+else:
+    drv_all = drv_new
+drv_all = drv_all.sort_values(["forecast_for", "input"]).reset_index(drop=True)
+drv_all.to_csv(DRIVERS_CSV, index=False)
+drv_all.to_csv("docs/daily_drivers_history.csv", index=False)
+with open("docs/daily_drivers.json", "w", encoding="utf-8") as f:
+    json.dump({"updated_on": str(today.date()), "forecast_for": alert["forecast_for"],
+               "based_on_day": alert["based_on_day"], "predicted_pm25": alert["predicted_pm25"],
+               "category": alert["category"], "intercept": alert["intercept"],
+               "model": alert["model"], "drivers": driver_rows}, f, indent=1, ensure_ascii=False)
+
 # ---------- 6. Update forecast history ----------
 TEXT_COLUMNS = ["made_on", "forecast_for", "category", "dt_category", "actual_category"]
 if os.path.exists(HISTORY_CSV):
