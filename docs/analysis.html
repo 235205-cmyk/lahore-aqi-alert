@@ -276,6 +276,86 @@
   </div>
   <p class="text-xs text-on-surface-variant">K-Means is an unsupervised exploratory method. It does not forecast tomorrow's air quality and does not replace the supervised regression or classification models. Clusters are recalculated when new data is added.</p>
 </section>
+
+<section class="bg-surface-container-low rounded-xl p-6 md:p-8 flex flex-col gap-5" id="daily-drivers">
+  <div class="flex flex-col gap-2">
+    <span class="text-xs uppercase tracking-widest text-secondary">04 / Daily Forecast Drivers</span>
+    <h2 class="font-serif text-2xl text-on-surface">What Drives Tomorrow's PM2.5 Forecast</h2>
+    <p class="text-sm text-on-surface-variant max-w-4xl">The Linear Regression model adds up the contribution of each daily input to the forecast. A positive bar pushes the forecast up, a negative bar pulls it down. The bars plus the baseline (intercept) equal the predicted PM2.5 before the non-negative clip. This is recalculated every morning.</p>
+  </div>
+  <div class="bg-surface rounded-xl p-4 shadow-sm flex flex-col gap-4">
+    <p id="drivers-status" class="text-sm text-on-surface-variant">Loading today's forecast drivers...</p>
+    <div id="drivers-chart" class="flex flex-col gap-3"></div>
+    <p id="drivers-total" class="text-sm font-semibold text-on-surface"></p>
+  </div>
+  <div class="flex flex-col sm:flex-row gap-4">
+    <a href="daily_drivers_history.csv" class="text-sm font-semibold text-primary underline">Download daily driver history (CSV)</a>
+    <a href="daily_drivers.json" class="text-sm font-semibold text-primary underline">Download today's drivers (JSON)</a>
+  </div>
+  <p class="text-xs text-on-surface-variant">Inputs are today's values (PM2.5, PM10, NO₂, weather, month, day of week, lagged PM2.5). Units are µg/m³ for each contribution. Bars use the same scale, so the longest bar has the most influence.</p>
+</section>
+
+<script>
+(function () {
+  const LABELS = {
+    pm2_5: "PM2.5 today", pm10: "PM10 today", no2: "NO₂ today", temperature: "Temperature",
+    humidity: "Humidity", wind_speed: "Wind speed", rainfall: "Rainfall", month: "Month",
+    day_of_week: "Day of week", pm25_lag1: "PM2.5 yesterday", pm25_roll3: "PM2.5 3-day average"
+  };
+  const status = document.getElementById("drivers-status");
+  const chart = document.getElementById("drivers-chart");
+  const total = document.getElementById("drivers-total");
+  function bar(label, valueText, contribution, maxAbs) {
+    const row = document.createElement("div");
+    row.className = "flex flex-col sm:flex-row sm:items-center gap-2";
+    row.style.cssText = "display:flex;align-items:center;gap:8px;flex-wrap:wrap";
+    const name = document.createElement("div");
+    name.className = "sm:w-56 text-sm text-on-surface";
+    name.textContent = label + (valueText ? " (" + valueText + ")" : "");
+    const track = document.createElement("div");
+    track.className = "flex-1 h-6 bg-surface-container rounded relative";
+    track.style.cssText = "position:relative;height:24px;background:#ffe9e9;border-radius:4px;flex:1;min-width:0";
+    const fill = document.createElement("div");
+    const width = Math.min(50, (Math.abs(contribution) / maxAbs) * 50);
+    fill.className = "absolute top-0 h-6 rounded " + (contribution >= 0 ? "bg-primary" : "bg-secondary");
+    fill.style.cssText = "position:absolute;top:0;height:24px;border-radius:4px;background:" + (contribution >= 0 ? "#800020" : "#755b00") + ";width:" + width + "%;left:" + (contribution >= 0 ? "50%" : (50 - width) + "%");
+    track.appendChild(fill);
+    const mid = document.createElement("div");
+    mid.className = "absolute top-0 bottom-0 w-px bg-outline-variant";
+    mid.style.cssText = "position:absolute;top:0;bottom:0;width:1px;background:#e0bfbf;left:50%";
+    track.appendChild(mid);
+    const value = document.createElement("div");
+    value.className = "sm:w-24 text-sm font-semibold text-on-surface text-right";
+    value.textContent = (contribution >= 0 ? "+" : "") + contribution.toFixed(2) + " µg/m³";
+    row.appendChild(name); row.appendChild(track); row.appendChild(value);
+    return row;
+  }
+  fetch("daily_drivers.json", { cache: "no-store" })
+    .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+    .then(function (d) {
+      status.textContent = "Forecast for " + d.forecast_for + ", based on data up to " + d.based_on_day + ". Updated " + d.updated_on + ".";
+      const maxAbs = Math.max.apply(null, d.drivers.map(function (x) { return Math.abs(x.contribution); }).concat([1]));
+      const base = document.createElement("div");
+      base.style.cssText = "display:flex;align-items:center;gap:8px;flex-wrap:wrap;border-bottom:1px solid #e0bfbf;padding-bottom:8px";
+      base.className = "flex flex-col sm:flex-row sm:items-center gap-2";
+      const bName = document.createElement("div");
+      bName.className = "sm:w-56 text-sm text-on-surface";
+      bName.textContent = "Baseline (intercept)";
+      const bVal = document.createElement("div");
+      bVal.className = "text-sm font-semibold text-on-surface";
+      bVal.textContent = "Starting point: " + d.intercept.toFixed(2) + " µg/m³";
+      base.appendChild(bName); base.appendChild(bVal);
+      chart.appendChild(base);
+      d.drivers.forEach(function (x) {
+        chart.appendChild(bar(LABELS[x.feature] || x.feature, String(x.value), x.contribution, maxAbs));
+      });
+      total.textContent = "Baseline " + d.intercept.toFixed(2) + " + contributions = predicted PM2.5 " + d.predicted_pm25.toFixed(1) + " µg/m³ (" + d.category + ")";
+    })
+    .catch(function () {
+      status.textContent = "Today's driver breakdown is not available yet. It is saved each morning after the daily update.";
+    });
+})();
+</script>
 </div>
 </main>
 

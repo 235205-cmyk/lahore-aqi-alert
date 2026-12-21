@@ -78,6 +78,7 @@ pages = [
     "index.html", "predict.html", "history.html", "data.html",
     "analysis.html", "about.html", "model-results.html",
 ]
+DAILY_RUN_FILES = {"daily_drivers.json", "daily_drivers_history.csv"}
 for page in pages:
     html_path = ROOT / "docs" / page
     html = html_path.read_text(encoding="utf-8")
@@ -91,6 +92,10 @@ for page in pages:
         if ref.startswith(("http://", "https://", "#", "mailto:", "data:", "javascript:")):
             continue
         local_path = (html_path.parent / ref.split("#", 1)[0]).resolve()
+        # Daily driver files are created by the daily GitHub Actions run, so they may
+        # not exist before the first run. The page shows a message until they do.
+        if ref.split("#", 1)[0] in DAILY_RUN_FILES:
+            continue
         assert local_path.exists(), f"Broken local reference in {page}: {ref}"
 
 print(f"Website smoke tests passed: {len(pages)} pages and all local references.")
