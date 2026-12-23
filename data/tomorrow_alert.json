@@ -1,8 +1,8 @@
 {
-  "forecast_for": "2026-12-23",
-  "based_on_day": "2026-12-22",
-  "predicted_pm25": 109.6,
-  "category": "Unhealthy",
+  "forecast_for": "2026-12-24",
+  "based_on_day": "2026-12-23",
+  "predicted_pm25": 204.4,
+  "category": "Very Unhealthy",
   "dt_category": "Very Unhealthy",
-  "advice": "Everyone may begin to experience health effects. Sensitive groups should avoid prolonged outdoor exertion."
+  "advice": "Health alert: everyone may experience more serious health effects. Reduce outdoor activity."
 }
