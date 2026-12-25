@@ -1,8 +1,8 @@
 {
-  "forecast_for": "2026-12-25",
-  "based_on_day": "2026-12-24",
-  "predicted_pm25": 251.0,
-  "category": "Hazardous",
-  "dt_category": "Hazardous",
-  "advice": "Health emergency conditions: everyone should avoid outdoor exertion and follow local health guidance."
+  "forecast_for": "2026-12-26",
+  "based_on_day": "2026-12-25",
+  "predicted_pm25": 53.9,
+  "category": "Unhealthy for Sensitive Groups",
+  "dt_category": "Unhealthy",
+  "advice": "Children, older adults, and people with heart or lung conditions should reduce prolonged outdoor exertion."
 }
