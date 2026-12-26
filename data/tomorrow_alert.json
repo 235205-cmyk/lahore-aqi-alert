@@ -1,8 +1,8 @@
 {
-  "forecast_for": "2026-12-26",
-  "based_on_day": "2026-12-25",
-  "predicted_pm25": 53.9,
-  "category": "Unhealthy for Sensitive Groups",
+  "forecast_for": "2026-12-27",
+  "based_on_day": "2026-12-26",
+  "predicted_pm25": 99.4,
+  "category": "Unhealthy",
   "dt_category": "Unhealthy",
-  "advice": "Children, older adults, and people with heart or lung conditions should reduce prolonged outdoor exertion."
+  "advice": "Everyone may begin to experience health effects. Sensitive groups should avoid prolonged outdoor exertion."
 }
