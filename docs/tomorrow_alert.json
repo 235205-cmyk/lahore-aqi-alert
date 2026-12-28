@@ -1,8 +1,8 @@
 {
-  "forecast_for": "2026-12-28",
-  "based_on_day": "2026-12-27",
-  "predicted_pm25": 242.2,
-  "category": "Hazardous",
+  "forecast_for": "2026-12-29",
+  "based_on_day": "2026-12-28",
+  "predicted_pm25": 106.6,
+  "category": "Unhealthy",
   "dt_category": "Very Unhealthy",
-  "advice": "Health emergency conditions: everyone should avoid outdoor exertion and follow local health guidance."
+  "advice": "Everyone may begin to experience health effects. Sensitive groups should avoid prolonged outdoor exertion."
 }
