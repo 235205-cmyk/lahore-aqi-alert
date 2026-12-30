@@ -205,14 +205,24 @@
   "predicted_pm25": 106.6,
   "category": "Unhealthy",
   "dt_category": "Very Unhealthy",
-  "actual_pm25": null,
-  "actual_category": null,
-  "abs_error": null
+  "actual_pm25": 93.8,
+  "actual_category": "Unhealthy",
+  "abs_error": 12.8
  },
  {
   "made_on": "2026-12-29",
   "forecast_for": "2026-12-30",
   "predicted_pm25": 109.8,
+  "category": "Unhealthy",
+  "dt_category": "Unhealthy",
+  "actual_pm25": null,
+  "actual_category": null,
+  "abs_error": null
+ },
+ {
+  "made_on": "2026-12-30",
+  "forecast_for": "2026-12-31",
+  "predicted_pm25": 86.6,
   "category": "Unhealthy",
   "dt_category": "Unhealthy",
   "actual_pm25": null,

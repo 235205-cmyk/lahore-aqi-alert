@@ -19,5 +19,6 @@ made_on,forecast_for,predicted_pm25,category,dt_category,actual_pm25,actual_cate
 2026-12-25,2026-12-26,53.9,Unhealthy for Sensitive Groups,Unhealthy,114.1,Unhealthy,60.2
 2026-12-26,2026-12-27,99.4,Unhealthy,Unhealthy,208.4,Very Unhealthy,109.0
 2026-12-27,2026-12-28,242.2,Hazardous,Very Unhealthy,140.8,Very Unhealthy,101.4
-2026-12-28,2026-12-29,106.6,Unhealthy,Very Unhealthy,,,
+2026-12-28,2026-12-29,106.6,Unhealthy,Very Unhealthy,93.8,Unhealthy,12.8
 2026-12-29,2026-12-30,109.8,Unhealthy,Unhealthy,,,
+2026-12-30,2026-12-31,86.6,Unhealthy,Unhealthy,,,
