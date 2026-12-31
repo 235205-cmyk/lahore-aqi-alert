@@ -1,7 +1,7 @@
 {
-  "forecast_for": "2026-12-31",
-  "based_on_day": "2026-12-30",
-  "predicted_pm25": 86.6,
+  "forecast_for": "2027-01-01",
+  "based_on_day": "2026-12-31",
+  "predicted_pm25": 99.3,
   "category": "Unhealthy",
   "dt_category": "Unhealthy",
   "advice": "Everyone may begin to experience health effects. Sensitive groups should avoid prolonged outdoor exertion."
