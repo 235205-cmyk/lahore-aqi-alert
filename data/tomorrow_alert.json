@@ -1,8 +1,8 @@
 {
-  "forecast_for": "2027-01-02",
-  "based_on_day": "2027-01-01",
-  "predicted_pm25": 110.1,
-  "category": "Unhealthy",
+  "forecast_for": "2027-01-03",
+  "based_on_day": "2027-01-02",
+  "predicted_pm25": 131.6,
+  "category": "Very Unhealthy",
   "dt_category": "Very Unhealthy",
-  "advice": "Everyone may begin to experience health effects. Sensitive groups should avoid prolonged outdoor exertion."
+  "advice": "Health alert: everyone may experience more serious health effects. Reduce outdoor activity."
 }
